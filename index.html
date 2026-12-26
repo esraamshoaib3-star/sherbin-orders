@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>طلبات شربين — توصيل من أي محل في شربين</title>
+<meta name="description" content="طلبات شربين: اطلب من الهايبر والمطاعم والصيدليات والكافيهات في شربين بسلة واحدة، مع توصيل للقرى المجاورة.">
+<meta name="theme-color" content="#0F766E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="طلبات شربين">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+<link rel="preload" href="cairo-ar.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* ============ طلبات شربين — styles (no framework, no CDN) ============ */
+@font-face{font-family:Cairo;src:url(cairo-ar.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+FB50-FDFF,U+FE70-FEFF,U+0020-007E,U+00A0,U+060C,U+061B,U+061F,U+0640,U+066A-066D,U+2018-201D,U+2039-203A,U+00AB,U+00BB}
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --teal:#0F766E;--teal-d:#0B5B55;--teal-l:#E7F4F1;--teal-2:#14A08A;
+  --amber:#D97706;--amber-l:#FDF3E4;--ink:#0F1D1A;--muted:#6B7A75;
+  --line:#E3E9E6;--bg:#F3F6F4;--card:#fff;--rose:#C9524A;
+  --r:18px;--sh:0 1px 2px rgba(15,29,26,.05);
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+h1,h2,h3,h4,p{margin:0}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+input,textarea,select{font:inherit;color:inherit;width:100%}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+.app{max-width:520px;margin:0 auto;background:var(--bg);min-height:100vh;padding-bottom:92px;position:relative;visibility:hidden;animation:revealApp 0s linear 1.5s forwards}
+.fonts-ready .app{visibility:visible;animation:none}
+@keyframes revealApp{to{visibility:visible}}
+.wrap{padding:0 16px}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}
+.row{display:flex;align-items:center;gap:10px}
+.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.grow{flex:1;min-width:0}
+.trunc{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hide{display:none!important}
+.small{font-size:12px}.tiny{font-size:11px}
+.muted{color:var(--muted)}
+.bold{font-weight:700}.xbold{font-weight:800}
+.ltr{direction:ltr;unicode-bidi:embed;display:inline-block}
+svg.ico{width:20px;height:20px;flex:none}
+
+/* header */
+.header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;gap:10px;padding:10px 16px}
+.logo{width:42px;height:42px;border-radius:14px;background:var(--teal);display:grid;place-items:center;flex:none}
+.logo svg{width:24px;height:24px;color:#fff}
+.brand{font-weight:800;font-size:16px;line-height:1.2}
+.zone-btn{display:flex;align-items:center;gap:3px;color:var(--teal);font-size:12px;font-weight:700;margin-top:1px}
+.zone-btn svg{width:14px;height:14px}
+.h-actions{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+.icon-btn{width:38px;height:38px;border-radius:12px;background:#F1F5F3;display:grid;place-items:center;color:#44534E}
+.icon-btn:active{background:#E6ECE9}
+.icon-btn svg{width:19px;height:19px}
+.cart-pill{height:38px;padding:0 12px;border-radius:12px;background:var(--teal-l);color:var(--teal-d);display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800}
+.cart-pill svg{width:18px;height:18px}
+
+/* demo ribbon */
+.demo-note{display:flex;gap:8px;align-items:flex-start;background:var(--amber-l);border:1px solid #F3DCBC;color:#7A4A10;border-radius:14px;padding:9px 11px;font-size:11.5px;line-height:1.45;margin-top:12px}
+.demo-note svg{width:15px;height:15px;flex:none;margin-top:2px}
+
+/* hero */
+.hero{margin-top:12px;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,#0F766E,#0B5B55 60%,#124E49);color:#fff;position:relative;padding:16px}
+.hero::after{content:"";position:absolute;inset-inline-end:-30px;top:-30px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero-kicker{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#9FE3D3}
+.hero-kicker svg{width:13px;height:13px}
+.hero h1{font-size:19px;font-weight:800;line-height:1.4;margin-top:6px;position:relative}
+.hero p{font-size:11.5px;color:#CBE8E1;margin-top:5px;position:relative}
+.hero-stats{display:flex;gap:14px;margin-top:12px;position:relative}
+.hero-stat{font-size:10.5px;color:#A9DCD1;line-height:1.3}
+.hero-stat b{display:block;font-size:15px;color:#fff}
+
+/* search */
+.search{position:relative;margin-top:14px}
+.search input{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 42px 12px 38px;font-size:14px;outline:none}
+.search input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+.search .s-ico{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:#9AA8A3}
+.search .s-ico svg{width:17px;height:17px}
+.search .s-clear{position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#9AA8A3;background:#F1F5F3}
+.search .s-clear svg{width:14px;height:14px}
+
+/* chips */
+.chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:12px 0 2px;margin:0 -16px;padding-inline:16px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 11px;border-radius:11px;background:#fff;border:1px solid var(--line);font-size:11.5px;font-weight:700;color:#3F4E49;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip.mini{padding:6px 10px;font-size:11px;border-radius:10px}
+.chip.on{background:var(--teal-l);border-color:#BCE0D8;color:var(--teal-d)}
+
+/* filter row */
+.filters{display:flex;align-items:center;gap:7px;margin-top:10px}
+.filters .count{margin-inline-start:auto;font-size:11.5px;color:var(--muted);font-weight:600}
+
+/* quick request strip */
+.strip{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:#FFF7EA;border:1px solid #F3DCBC;border-radius:16px;padding:10px 12px;margin-top:12px}
+.strip .s-ico{width:34px;height:34px;border-radius:11px;background:#D97706;display:grid;place-items:center;flex:none}
+.strip .s-ico svg{width:18px;height:18px;color:#fff}
+.strip .s-t{font-size:12.5px;font-weight:800;color:#5A3A0E}
+.strip .s-d{font-size:11px;color:#8A6431}
+.strip svg.arrow{width:16px;height:16px;color:#A97A34;flex:none}
+
+/* place card */
+.places{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.place{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--sh);cursor:pointer;transition:border-color .12s,transform .08s}
+.place:active{transform:scale(.995);border-color:#C9E5DE}
+.place:focus-visible{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.16)}
+.place-top{display:flex;gap:11px}
+.place-name{font-size:15px;font-weight:800;line-height:1.35;text-align:right}
+.place-meta{display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--muted);margin-top:3px}
+.place-meta svg{width:13px;height:13px;flex:none;color:#9AA8A3}
+.badge{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:7px;line-height:1.5}
+.badge svg{width:11px;height:11px}
+.badge.market{background:#E8F4EC;color:#2C6B45}
+.badge.restaurant{background:#FDF0DF;color:#8A5410}
+.badge.pharmacy{background:#E7F0FA;color:#255C8A}
+.badge.cafe{background:#F1ECFA;color:#5B3E8A}
+.badge.demo{background:#FDF0DF;color:#8A5410;border:1px dashed #E6C79A}
+.badge.open{background:#E8F4EC;color:#2C6B45}
+.badge.star{background:#FDF3E4;color:#A9690C}
+.place-foot{display:flex;align-items:center;gap:7px;margin-top:10px;padding-top:10px;border-top:1px solid #F0F4F2}
+.place-foot .from{font-size:11px;color:var(--muted)}
+.place-foot .go{width:17px;height:17px;color:#9AA8A3;margin-inline-start:auto;flex:none}
+.place-foot .from b{color:var(--teal-d);font-size:12.5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border-radius:12px;font-weight:800;font-size:12.5px;padding:9px 12px;border:1px solid transparent;transition:transform .06s}
+.btn:active{transform:scale(.98)}
+.btn svg{width:16px;height:16px}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-ghost{background:var(--teal-l);color:var(--teal-d);border-color:#C9E5DE}
+.btn-soft{background:#F1F5F3;color:#3F4E49}
+.btn-amber{background:#D97706;color:#fff}
+.btn-dark{background:#0F1D1A;color:#fff}
+.btn-lg{width:100%;padding:14px;font-size:14px;border-radius:15px}
+.btn-sm{padding:6px 9px;font-size:11px;border-radius:9px}
+.fav{width:34px;height:34px;border-radius:11px;background:#F4F7F5;display:grid;place-items:center;color:#9AA8A3;flex:none}
+.fav[aria-pressed="true"]{background:#FCEDEC;color:#C9524A}
+.fav svg{width:17px;height:17px}
+.fav[aria-pressed="true"] svg{fill:currentColor}
+
+/* storefront */
+.store-hero{padding:12px 16px 18px;color:#fff;background:linear-gradient(160deg,#0F766E,#0B5B55)}
+.store-hero.market{background:linear-gradient(160deg,#177A5B,#0B5B55)}
+.store-hero.restaurant{background:linear-gradient(160deg,#B4690E,#8A4B08)}
+.store-hero.pharmacy{background:linear-gradient(160deg,#1D6C9E,#124E75)}
+.store-hero.cafe{background:linear-gradient(160deg,#5B3E8A,#3E2A62)}
+.store-hero h2{font-size:19px;font-weight:800;margin-top:8px;line-height:1.35}
+.store-hero .place-meta{color:rgba(255,255,255,.85)}
+.store-hero .place-meta svg{color:rgba(255,255,255,.7)}
+.store-hero .btn-back{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.16);color:#fff;font-size:12px;font-weight:700;padding:7px 11px;border-radius:11px}
+.store-hero .btn-back svg{width:15px;height:15px}
+.store-hero .badge{background:rgba(255,255,255,.2);color:#fff}
+.notice{display:flex;gap:9px;align-items:flex-start;background:var(--amber-l);border:1px solid #F3DCBC;border-radius:14px;padding:10px;font-size:11px;color:#7A4A10;line-height:1.5}
+.notice>svg{width:16px;height:16px;flex:none;margin-top:1px;color:#B4690E}
+.notice .grow{min-width:0}
+.notice .btn{flex:none;background:#D97706;color:#fff;padding:6px 9px;font-size:11px;border-radius:9px;align-self:center}
+.notice .btn svg{width:13px;height:13px}
+
+/* item rows */
+.items{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:10px}
+.item-body{flex:1;min-width:0}
+.item-name{font-size:13.5px;font-weight:800;line-height:1.4}
+.item-note{font-size:11px;color:var(--muted);margin-top:1px}
+.item-price{font-size:13px;font-weight:800;color:var(--teal-d);margin-top:3px}
+.item-price span{font-weight:700;font-size:10.5px;color:var(--muted)}
+.add-btn{width:34px;height:34px;border-radius:11px;background:var(--teal);color:#fff;display:grid;place-items:center;flex:none}
+.add-btn:active{background:var(--teal-d)}
+.add-btn svg{width:17px;height:17px}
+
+/* thumbnails */
+.preset{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:right;padding:12px}
+.preset .thumb{margin-bottom:6px}
+#imQuick{flex-wrap:wrap;margin:10px 0 0;padding:0}
+.thumb{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;flex:none;background:#EFF3F1}
+.thumb svg{width:42px;height:42px}
+.thumb.market{background:#E8F4EC}
+.thumb.restaurant{background:#FDF0DF}
+.thumb.pharmacy{background:#E7F0FA}
+.thumb.cafe{background:#F1ECFA}
+.thumb.lg{width:64px;height:64px;border-radius:17px}
+.thumb.lg svg{width:50px;height:50px}
+.thumb.sm{width:44px;height:44px;border-radius:12px}
+.thumb.sm svg{width:34px;height:34px}
+
+/* cart */
+.cart-group{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.cart-group h3{font-size:13.5px;font-weight:800;color:var(--teal-d);display:flex;align-items:center;gap:6px}
+.cart-group h3 svg{width:15px;height:15px}
+.line{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #F2F5F4}
+.line:last-child{border-bottom:0;padding-bottom:0}
+.line-t{font-size:12.5px;line-height:1.4}
+.line-p{font-size:11px;color:var(--muted)}
+.stepper{display:flex;align-items:center;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.stepper button{width:28px;height:28px;display:grid;place-items:center;background:#F6F8F7;color:#3F4E49}
+.stepper button svg{width:13px;height:13px}
+.stepper span{min-width:24px;text-align:center;font-size:12px;font-weight:800}
+.del{width:28px;height:28px;border-radius:9px;background:#FCEDEC;color:#C9524A;display:grid;place-items:center;flex:none}
+.del svg{width:14px;height:14px}
+.total-box{background:#0F1D1A;color:#fff;border-radius:20px;padding:14px}
+.total-box .tl{display:flex;justify-content:space-between;font-size:11.5px;color:#A9B5B1;padding:3px 0}
+.total-box .tl b{color:#fff;font-weight:700}
+.total-box .grand{border-top:1px solid #2A3A35;margin-top:8px;padding-top:10px;display:flex;justify-content:space-between;align-items:center}
+.total-box .grand span{font-size:13px;font-weight:700}
+.total-box .grand b{font-size:21px;color:#7FE3CF;font-weight:800}
+.total-box .note{font-size:10.5px;color:#8C9A96;margin-top:6px}
+
+/* form */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.card h3{font-size:13.5px;font-weight:800;display:flex;align-items:center;gap:6px}
+.card h3 svg{width:16px;height:16px;color:var(--teal)}
+.field{margin-top:10px}
+.field label{display:block;font-size:11.5px;font-weight:700;color:#3F4E49;margin-bottom:5px}
+.input{background:#F7F9F8;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:13.5px;outline:none;transition:border-color .15s}
+.input:focus{border-color:var(--teal);background:#fff;box-shadow:0 0 0 3px rgba(15,118,110,.1)}
+textarea.input{resize:vertical;min-height:64px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.pay{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:5px}
+.pay button{padding:9px 4px;border-radius:11px;border:1.5px solid var(--line);background:#fff;font-size:11.5px;font-weight:800;color:#3F4E49}
+.pay button[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-l);color:var(--teal-d)}
+
+/* empty */
+.empty{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 18px;text-align:center}
+.empty .e-ico{width:54px;height:54px;border-radius:17px;background:#F1F5F3;display:grid;place-items:center;margin:0 auto 10px;color:#9AA8A3}
+.empty .e-ico svg{width:26px;height:26px}
+.empty h3{font-size:14px;font-weight:800}
+.empty p{font-size:11.5px;color:var(--muted);margin-top:3px}
+
+/* orders */
+.order{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.order-code{font-size:14px;font-weight:800}
+.pill{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px}
+.pill.pending{background:#FDF3E4;color:#8A5410}
+.pill.preparing{background:#E7F0FA;color:#255C8A}
+.pill.delivering{background:#EEECFB;color:#4A3E8A}
+.pill.done{background:#E8F4EC;color:#2C6B45}
+
+/* nav */
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:35;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav-in{max-width:520px;margin:0 auto;display:flex;justify-content:space-around;padding:7px 8px}
+.nav-btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 12px;border-radius:12px;color:#7C8A85;font-size:10.5px;font-weight:600;position:relative}
+.nav-btn svg{width:22px;height:22px}
+.nav-btn[aria-current="true"]{color:var(--teal);font-weight:800;background:var(--teal-l)}
+.nav-badge{position:absolute;top:-1px;inset-inline-start:50%;margin-inline-start:2px;min-width:17px;height:17px;border-radius:999px;background:#D97706;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 4px}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(12,26,23,.5);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.modal[hidden]{display:none}
+.sheet{width:100%;max-width:520px;background:#fff;border-radius:22px 22px 0 0;padding:16px;max-height:90vh;overflow-y:auto;animation:up .2s ease-out;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+@keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+.sheet-grab{width:40px;height:4px;border-radius:99px;background:#DDE4E1;margin:0 auto 12px}
+.sheet h3{font-size:16px;font-weight:800}
+.sheet pre{background:#F7F9F8;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:11.5px;line-height:1.65;white-space:pre-wrap;max-height:34vh;overflow:auto;margin:0;font-family:inherit}
+.qty-row{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.qty-in{width:56px;text-align:center;background:#F7F9F8;border:1px solid var(--line);border-radius:11px;padding:7px;font-weight:800;font-size:14px}
+
+/* toast */
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:#0F1D1A;color:#fff;font-size:12px;font-weight:700;padding:9px 15px;border-radius:999px;z-index:70;box-shadow:0 6px 20px rgba(15,29,26,.25);white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis}
+.toast[hidden]{display:none}
+
+/* views */
+.view{display:none}
+.view.active{display:block}
+
+/* ============ welcome screen ============ */
+#splash{position:fixed;inset:0;z-index:100;background:radial-gradient(135% 95% at 50% 36%,#FDF8EC 0%,#FAF3E2 42%,#F7F1E4 78%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 6px 20px;animation:splashOut .5s ease 1.9s forwards}
+#splash.out{animation:splashOut .4s ease forwards}
+#splash[hidden]{display:none}
+@keyframes splashOut{to{opacity:0;visibility:hidden}}
+.splash-v{display:flex;flex-direction:column;align-items:center;width:100%}
+.hero-art{display:block;width:100%;max-width:412px;height:auto;margin:0 auto}
+.fly-card{position:absolute;left:var(--x);top:var(--y);width:var(--w);transform:rotate(var(--r));
+  background:#fff;border:2px solid #2C332F;border-radius:12px;padding:5px 7px;
+  display:flex;align-items:center;gap:5px;box-shadow:0 8px 16px rgba(44,51,47,.07);text-align:right}
+.fly-card .fc-ico{width:24px;height:24px;border-radius:7px;background:#CFE7E4;display:grid;place-items:center;flex:none}
+.fly-card .fc-ico svg{width:20px;height:20px}
+.fly-card>div{min-width:0;overflow:visible}
+.fly-card .fc-n{font-size:10.5px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fly-card .fc-p{font-size:10px;font-weight:800;color:var(--teal);line-height:1.2}
+.splash-icon{width:96px;height:96px;border-radius:26px;box-shadow:0 12px 34px rgba(15,118,110,.16);margin-bottom:6px}
+.splash-title{margin-top:22px;font-size:32px;font-weight:800;color:#0F3D36;letter-spacing:-.5px;line-height:1.2}
+.splash-line{margin-top:6px;font-size:13.5px;color:#7A8A82;font-weight:600}
+.splash-load{width:132px;height:5px;border-radius:3px;background:#E4DBC7;margin-top:26px;overflow:hidden}
+.splash-load i{display:block;height:100%;width:6%;border-radius:3px;background:linear-gradient(90deg,#14A08A,#0F6B5C);animation:load 1.85s cubic-bezier(.35,0,.2,1) forwards}
+@keyframes load{0%{width:6%}55%{width:62%}100%{width:100%}}
+@keyframes dot{0%,100%{opacity:.35;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){
+  #splash{animation-duration:.01s;animation-delay:.6s}
+  .splash-load i{animation:none;width:100%}
+  .sheet{animation:none}
+}
+@media (min-width:520px){
+  .modal{align-items:center;padding:16px}
+  .sheet{border-radius:22px}
+}
+</style>
+</head>
+<body>
+
+<!-- ====== welcome screen ====== -->
+<div id="splash" role="status" aria-label="جاري فتح التطبيق">
+  <div class="splash-v" id="splashStreet">
+    <img class="hero-art" src="splash-art.webp" width="880" height="637" alt="" decoding="async">
+    <div class="splash-title">طلبات شربين</div>
+    <div class="splash-line">كل محلات شربين في سلة واحدة</div>
+    <div class="splash-load" aria-hidden="true"><i></i></div>
+  </div>
+  <div class="splash-v hide" id="splashPlain">
+    <svg class="splash-icon" viewBox="0 0 64 64" aria-hidden="true">
+      <rect width="64" height="64" rx="14" fill="#0F766E"/>
+      <path d="M19 26h26l2.4 21.5a4.2 4.2 0 0 1-4.2 4.7H20.8a4.2 4.2 0 0 1-4.2-4.7z" fill="#F7F1E4"/>
+      <path d="M25 26v-5.5a7 7 0 0 1 14 0V26" fill="none" stroke="#F7F1E4" stroke-width="3.8" stroke-linecap="round"/>
+      <circle cx="43" cy="19.5" r="6.6" fill="#F2C94C"/>
+    </svg>
+    <div class="splash-title">طلبات شربين</div>
+    <div class="splash-line">كل محلات شربين في سلة واحدة</div>
+    <div class="splash-load" aria-hidden="true"><i></i></div>
+  </div>
+</div>
+<noscript><style>#splash{display:none}.app{visibility:visible!important;animation:none}</style></noscript>
+
+<div class="app">
+  <header class="header">
+    <div class="header-in">
+      <div class="logo"><svg><use href="#i-bike"/></svg></div>
+      <div class="grow">
+        <div class="brand">طلبات شربين</div>
+        <button class="zone-btn" id="zoneBtn" type="button">
+          <svg><use href="#i-pin"/></svg><span id="zoneLabel" class="trunc">وسط شربين</span>
+        </button>
+      </div>
+      <div class="h-actions">
+        <button class="icon-btn" id="installBtn" type="button" aria-label="تثبيت التطبيق"><svg><use href="#i-download"/></svg></button>
+        <button class="icon-btn" id="settingsBtn" type="button" aria-label="إعدادات"><svg><use href="#i-settings"/></svg></button>
+        <button class="cart-pill" id="headerCart" type="button"><svg><use href="#i-bag"/></svg><span id="headerCartCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ 1. الدليل ============ -->
+  <main class="view active" id="view-home">
+    <div class="wrap">
+      <div class="demo-note">
+        <svg><use href="#i-info"/></svg>
+        <div><b>نسخة تجريبية:</b> أسماء المحلات والأسعار والأصناف هنا توضيحية للعرض فقط. بنستبدلها ببيانات المحلات الحقيقية قبل التشغيل.</div>
+      </div>
+
+      <section class="hero">
+        <div class="hero-kicker"><svg><use href="#i-sparkle"/></svg><span>حلقة الوصل في شربين والقرى</span></div>
+        <h1>اطلب من أي مكان في شربين بسلة واحدة</h1>
+        <p>هايبر، مطاعم، صيدليات وكافيهات — بنفس سعر المحل، وتوصيل في مشوار واحد.</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><b id="statPlaces">13</b>مكان</div>
+          <div class="hero-stat"><b>4</b>نطاقات توصيل</div>
+          <div class="hero-stat"><b>15 ج</b>أقل توصيل</div>
+        </div>
+      </section>
+
+      <div class="search">
+        <span class="s-ico"><svg><use href="#i-search"/></svg></span>
+        <input id="searchInput" type="text" placeholder="ابحث عن مطعم، هايبر، صيدلية، أو شارع..." aria-label="بحث في الدليل" autocomplete="off">
+        <button class="s-clear hide" id="clearSearch" type="button" aria-label="مسح البحث"><svg><use href="#i-x"/></svg></button>
+      </div>
+
+      <div class="chips" id="catChips" role="group" aria-label="الأقسام">
+        <button class="chip" data-cat="all" aria-pressed="true">الكل</button>
+        <button class="chip" data-cat="market" aria-pressed="false">هايبر</button>
+        <button class="chip" data-cat="restaurant" aria-pressed="false">مطاعم</button>
+        <button class="chip" data-cat="pharmacy" aria-pressed="false">صيدليات</button>
+        <button class="chip" data-cat="cafe" aria-pressed="false">كافيهات</button>
+      </div>
+
+      <div class="filters">
+        <button class="chip mini" id="f24" type="button" aria-pressed="false">مفتوح 24 ساعة</button>
+        <button class="chip mini" id="ffav" type="button" aria-pressed="false">المفضلة</button>
+        <span class="count" id="placesCount">13 مكان</span>
+      </div>
+
+      <button class="strip" id="goCustom" type="button">
+        <span class="s-ico"><svg><use href="#i-zap"/></svg></span>
+        <span class="grow" style="text-align:right">
+          <span class="s-t" style="display:block">المكان مش موجود أو معاك روشتة؟</span>
+          <span class="s-d" style="display:block">ابعت طلب حر لأي محل أو مشوار للقرى المجاورة</span>
+        </span>
+        <svg class="arrow"><use href="#i-left"/></svg>
+      </button>
+
+      <div class="places" id="placesList"></div>
+    </div>
+  </main>
+
+  <!-- ============ 2. واجهة المكان ============ -->
+  <main class="view" id="view-store">
+    <div class="store-hero" id="storeHero">
+      <div class="between">
+        <button class="btn-back" id="storeBack" type="button"><svg><use href="#i-right"/></svg><span>رجوع للدليل</span></button>
+        <button class="btn" id="storeQuick" type="button" style="background:#F2C94C;color:#0F1D1A"><svg><use href="#i-edit"/></svg><span>طلب مكتوب</span></button>
+      </div>
+      <h2 id="storeName">—</h2>
+      <div class="place-meta"><svg><use href="#i-pin"/></svg><span id="storeAddr">—</span></div>
+      <div class="place-meta"><svg><use href="#i-clock"/></svg><span id="storeHours">—</span></div>
+      <div class="row mt12" id="storeBadges"></div>
+      <div class="row mt12" id="storeLinks"></div>
+    </div>
+
+    <div class="wrap" style="margin-top:12px">
+      <div class="notice">
+        <svg><use href="#i-info"/></svg>
+        <div class="grow"><b>واجهة عرض للمكان:</b> الأصناف دي نموذج. صاحب المحل يقدر يضيف أصنافه وأسعاره الحقيقية من الزرار اللي جانبنا.</div>
+        <button class="btn" id="toggleAddItem" type="button"><svg><use href="#i-plus"/></svg><span>إضافة صنف</span></button>
+      </div>
+
+      <form class="card hide mt12" id="addItemForm">
+        <h3><svg><use href="#i-plus"/></svg><span>صنف جديد في قائمة المكان</span></h3>
+        <div class="field"><label for="npName">اسم الصنف</label><input class="input" id="npName" required placeholder="مثال: كباب مشوي (نفر)"></div>
+        <div class="two">
+          <div class="field"><label for="npSection">القسم</label><input class="input" id="npSection" required placeholder="مشويات"></div>
+          <div class="field"><label for="npPrice">السعر بالجنيه</label><input class="input" id="npPrice" type="number" min="0" step="1" placeholder="180"></div>
+        </div>
+        <div class="field"><label for="npNote">وصف قصير (اختياري)</label><input class="input" id="npNote" placeholder="مع عيش وطحينة"></div>
+        <div class="row mt12">
+          <button class="btn btn-primary grow" type="submit" style="padding:12px">حفظ في القائمة</button>
+          <button class="btn btn-soft" id="cancelAddItem" type="button" style="padding:12px">إلغاء</button>
+        </div>
+      </form>
+
+      <div class="search">
+        <span class="s-ico"><svg><use href="#i-search"/></svg></span>
+        <input id="storeSearch" type="text" placeholder="ابحث داخل أصناف المكان..." aria-label="بحث داخل المكان" autocomplete="off">
+      </div>
+
+      <div class="chips" id="storeChips"></div>
+      <div class="items" id="storeItems"></div>
+    </div>
+  </main>
+
+  <!-- ============ 3. السلة ============ -->
+  <main class="view" id="view-cart">
+    <div class="wrap">
+      <div class="between mt16">
+        <div>
+          <h2 style="font-size:19px;font-weight:800">السلة المجمّعة</h2>
+          <p class="small muted">اجمع طلبات من أكتر من محل في مشوار واحد</p>
+        </div>
+        <button class="btn btn-soft hide" id="clearCart" type="button">إفراغ السلة</button>
+      </div>
+
+      <div class="empty mt12" id="cartEmpty">
+        <div class="e-ico"><svg><use href="#i-cart"/></svg></div>
+        <h3>سلتك فاضية</h3>
+        <p>اختار هايبر أو مطعم أو صيدلية من الدليل وابدأ تضيف</p>
+        <button class="btn btn-primary mt12" id="browseBtn" type="button"><svg><use href="#i-store"/></svg><span>تصفح الدليل</span></button>
+      </div>
+
+      <div class="hide" id="cartBody">
+        <div id="cartGroups" style="display:flex;flex-direction:column;gap:9px;margin-top:12px"></div>
+
+        <button class="btn btn-ghost btn-lg mt12" id="addStop" type="button" style="border-style:dashed"><svg><use href="#i-plus"/></svg><span>إضافة طلب من مكان آخر</span></button>
+
+        <div class="card mt12">
+          <h3><svg><use href="#i-location"/></svg><span>بيانات التوصيل والدفع</span></h3>
+          <div class="field">
+            <label for="zoneSelect">نطاق التوصيل</label>
+            <select class="input" id="zoneSelect"></select>
+            <p class="tiny muted" id="zoneDesc" style="margin-top:5px"></p>
+          </div>
+          <div class="two">
+            <div class="field"><label for="cName">الاسم</label><input class="input" id="cName" placeholder="أحمد محمد"></div>
+            <div class="field"><label for="cPhone">الموبايل</label><input class="input ltr" id="cPhone" type="tel" inputmode="tel" placeholder="010xxxxxxxx" style="text-align:right"></div>
+          </div>
+          <div class="field"><label for="cAddr">العنوان بالتفصيل</label><input class="input" id="cAddr" placeholder="الشارع، الدور، علامة مميزة"></div>
+          <div class="field">
+            <label>طريقة الدفع</label>
+            <div class="pay" id="payRow">
+              <button type="button" data-pay="كاش عند الاستلام" aria-pressed="true">كاش</button>
+              <button type="button" data-pay="فودافون كاش" aria-pressed="false">فودافون كاش</button>
+              <button type="button" data-pay="إنستا باي" aria-pressed="false">إنستا باي</button>
+            </div>
+          </div>
+          <div class="field"><label for="cNotes">ملاحظات للطيار (اختياري)</label><textarea class="input" id="cNotes" rows="2" placeholder="مثال: البدائل لو صنف مش متوفر"></textarea></div>
+        </div>
+
+        <div class="total-box mt12">
+          <div class="tl"><span>قيمة المشتريات</span><b id="sumGoods">0 ج</b></div>
+          <div class="tl"><span>عدد المحطات</span><b id="sumStops">0</b></div>
+          <div class="tl"><span>رسم النطاق</span><b id="sumBase">0 ج</b></div>
+          <div class="tl"><span>محطات إضافية</span><b id="sumExtra">0 ج</b></div>
+          <div class="tl"><span>إجمالي التوصيل</span><b id="sumDelivery">0 ج</b></div>
+          <div class="grand"><span>الإجمالي المتوقع</span><b id="sumTotal">0 ج</b></div>
+          <p class="note">فاتورة المشتريات بتتدفع بسعر المحل الأصلي. رسم التوصيل استرشادي وبيتأكد مع المنسق.</p>
+          <button class="btn btn-lg mt12" id="submitOrder" type="button" style="background:#14A08A;color:#04231F"><svg><use href="#i-send"/></svg><span>تأكيد الطلب وتجهيز واتساب</span></button>
+          <button class="btn btn-lg mt8" id="copyOrder" type="button" style="background:#2A3A35;color:#EAF2EF"><svg><use href="#i-copy"/></svg><span>نسخ ملخص الطلب</span></button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ 4. طلب حر ============ -->
+  <main class="view" id="view-custom">
+    <div class="wrap">
+      <div class="mt16">
+        <h2 style="font-size:19px;font-weight:800">طلب حر أو مشوار قرى</h2>
+        <p class="small muted">اطلب من أي محل مش مسجل، ابعت روشتة، أو احجز مشوار لقرى شربين</p>
+      </div>
+
+      <div class="two mt12" id="presets">
+        <button class="card preset" type="button" data-preset="روشتة صيدلية">
+          <span class="thumb sm" style="background:#E7F0FA;margin-bottom:7px"><svg><use href="#ic-pill"/></svg></span>
+          <span class="xbold small" style="display:block">روشتة أو دواء</span>
+          <span class="tiny muted">من أقرب صيدلية متاحة</span>
+        </button>
+        <button class="card preset" type="button" data-preset="مشوار قرية">
+          <span class="thumb sm" style="background:#FDF0DF;margin-bottom:7px"><svg><use href="#i-map"/></svg></span>
+          <span class="xbold small" style="display:block">توصيل لقرية</span>
+          <span class="tiny muted">رحلات مجمّعة موفرة</span>
+        </button>
+        <button class="card preset" type="button" data-preset="طلب بقالة وخضار">
+          <span class="thumb sm" style="background:#E8F4EC;margin-bottom:7px"><svg><use href="#i-cart"/></svg></span>
+          <span class="xbold small" style="display:block">مشتريات بيت</span>
+          <span class="tiny muted">خضار وفاكهة وسوق الجمعة</span>
+        </button>
+        <button class="card preset" type="button" data-preset="طرود وقطع غيار">
+          <span class="thumb sm" style="background:#F1F5F3;margin-bottom:7px"><svg><use href="#i-package"/></svg></span>
+          <span class="xbold small" style="display:block">طرود وقطع غيار</span>
+          <span class="tiny muted">شارع فلسطين والمحلات</span>
+        </button>
+      </div>
+
+      <form class="card mt12" id="customForm">
+        <div class="field" style="margin-top:0"><label for="cuStore">اسم المكان أو نوع الطلب</label><input class="input" id="cuStore" required placeholder="محل خضار السوق، صيدلية مفتوحة..."></div>
+        <div class="field"><label for="cuText">تفاصيل الطلب</label><textarea class="input" id="cuText" rows="3" required placeholder="اكتب كل اللي محتاجه والكميات بالتفصيل..."></textarea></div>
+        <div class="field"><label for="cuQty">عدد الأصناف التقريبي</label><input class="input" id="cuQty" type="number" min="1" value="1" style="width:90px"></div>
+        <button class="btn btn-primary btn-lg mt12" type="submit"><svg><use href="#i-plus"/></svg><span>إضافة للسلة</span></button>
+      </form>
+
+      <div class="card mt12">
+        <h3><svg><use href="#i-map"/></svg><span>القرى المشمولة بالرحلات المجمّعة</span></h3>
+        <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:9px">
+          <span class="chip mini" style="pointer-events:none">العيادية</span><span class="chip mini" style="pointer-events:none">كفر الدبوسي</span><span class="chip mini" style="pointer-events:none">دنجواي</span><span class="chip mini" style="pointer-events:none">كفر الحطبة</span><span class="chip mini" style="pointer-events:none">الحصص</span><span class="chip mini" style="pointer-events:none">محلة أنجاق</span><span class="chip mini" style="pointer-events:none">بساط كريم الدين</span><span class="chip mini" style="pointer-events:none">رأس الخليج</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ 5. الطلبات ============ -->
+  <main class="view" id="view-orders">
+    <div class="wrap">
+      <div class="mt16">
+        <h2 style="font-size:19px;font-weight:800">طلباتي وإدارة الدليل</h2>
+        <p class="small muted">تابع طلباتك، أو أضف محلك للدليل</p>
+      </div>
+
+      <div class="between mt12"><h3 style="font-size:14px;font-weight:800">الطلبات</h3><span class="badge open" id="ordersCount">0</span></div>
+      <div id="ordersList" style="display:flex;flex-direction:column;gap:9px;margin-top:9px"></div>
+
+      <section class="card mt16">
+        <div class="row">
+          <span class="thumb sm" style="background:#FDF3E4"><svg><use href="#i-store"/></svg></span>
+          <div>
+            <h3 style="margin:0">صاحب محل؟ أضف مكانك</h3>
+            <p class="tiny muted">يظهر في الدليل فوراً وتقدر تدير قائمته</p>
+          </div>
+        </div>
+        <form id="merchantForm">
+          <div class="field"><label for="mName">اسم المحل</label><input class="input" id="mName" required placeholder="مطعم، صيدلية، هايبر..."></div>
+          <div class="two">
+            <div class="field"><label for="mCat">النوع</label>
+              <select class="input" id="mCat">
+                <option value="market">هايبر / سوبر ماركت</option>
+                <option value="restaurant">مطعم</option>
+                <option value="pharmacy">صيدلية</option>
+                <option value="cafe">كافيه / حلواني</option>
+              </select>
+            </div>
+            <div class="field"><label for="mPhone">رقم التواصل</label><input class="input ltr" id="mPhone" type="tel" required placeholder="01xxxxxxxxx" style="text-align:right"></div>
+          </div>
+          <div class="field"><label for="mAddr">الشارع أو المنطقة</label><input class="input" id="mAddr" required placeholder="شارع الجيش، شربين"></div>
+          <div class="field"><label for="mHours">مواعيد العمل</label><input class="input" id="mHours" placeholder="10 ص – 2 ص"></div>
+          <button class="btn btn-dark btn-lg mt12" type="submit"><svg><use href="#i-plus"/></svg><span>إضافة المكان للدليل</span></button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <nav class="nav">
+    <div class="nav-in">
+      <button class="nav-btn" data-nav="home" aria-current="true"><svg><use href="#i-store"/></svg><span>الدليل</span></button>
+      <button class="nav-btn" data-nav="cart" aria-current="false"><svg><use href="#i-bag"/></svg><span>السلة</span><i class="nav-badge hide" id="navBadge">0</i></button>
+      <button class="nav-btn" data-nav="custom" aria-current="false"><svg><use href="#i-zap"/></svg><span>طلب حر</span></button>
+      <button class="nav-btn" data-nav="orders" aria-current="false"><svg><use href="#i-clipboard"/></svg><span>الطلبات</span></button>
+    </div>
+  </nav>
+</div>
+
+<!-- ====== modal: أضف من المكان ====== -->
+<div class="modal" id="itemModal" hidden>
+  <div class="sheet">
+    <div class="sheet-grab"></div>
+    <div class="between">
+      <div><span class="badge" id="imCat">مطعم</span><h3 id="imName" style="margin-top:5px">—</h3><p class="tiny muted" id="imAddr">—</p></div>
+      <button class="icon-btn" id="imClose" type="button" aria-label="إغلاق"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <div class="chips" id="imQuick" style="margin:10px -16px 0;padding-inline:16px"></div>
+    <form id="imForm">
+      <div class="field"><label for="imText">ماذا تريد أن تطلب؟</label><textarea class="input" id="imText" rows="3" required placeholder="مثال: 2 كيلو لبن + كرتونة بيض + خبز"></textarea></div>
+      <div class="qty-row"><span class="small bold">الكمية</span>
+        <div class="row" style="gap:7px">
+          <button class="btn btn-soft" type="button" id="imMinus" style="width:38px;height:38px;padding:0"><svg><use href="#i-minus"/></svg></button>
+          <input class="qty-in" id="imQty" type="number" min="1" value="1">
+          <button class="btn btn-soft" type="button" id="imPlus" style="width:38px;height:38px;padding:0"><svg><use href="#i-plus"/></svg></button>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-lg mt12" type="submit"><svg><use href="#i-bag"/></svg><span>إضافة للسلة المجمّعة</span></button>
+    </form>
+  </div>
+</div>
+
+<!-- ====== modal: الإعدادات ====== -->
+<div class="modal" id="settingsModal" hidden>
+  <div class="sheet">
+    <div class="sheet-grab"></div>
+    <div class="between"><h3>إعدادات المنسق والنطاق</h3><button class="icon-btn" id="setClose" type="button" aria-label="إغلاق"><svg><use href="#i-x"/></svg></button></div>
+    <div class="field"><label for="dispatchPhone">رقم واتساب إدارة التوصيل</label><input class="input ltr" id="dispatchPhone" type="tel" inputmode="tel" placeholder="201000000000" style="text-align:right"><p class="tiny muted" style="margin-top:5px">بكود الدولة وبدون + (مصر: 2010xxxxxxxx)</p></div>
+    <div class="field"><label for="setZone">النطاق الافتراضي</label><select class="input" id="setZone"></select></div>
+    <button class="btn btn-primary btn-lg mt12" id="setSave" type="button">حفظ الإعدادات</button>
+  </div>
+</div>
+
+<!-- ====== modal: تم تجهيز الطلب ====== -->
+<div class="modal" id="doneModal" hidden>
+  <div class="sheet">
+    <div class="sheet-grab"></div>
+    <div class="between">
+      <div class="row"><span class="thumb sm" style="background:#E8F4EC"><svg><use href="#i-check-circle"/></svg></span>
+        <div><h3>طلبك جاهز للإرسال</h3><p class="tiny muted" id="doneCode">—</p></div>
+      </div>
+      <button class="icon-btn" id="doneClose" type="button" aria-label="إغلاق"><svg><use href="#i-x"/></svg></button>
+    </div>
+    <pre id="doneText" class="mt12"></pre>
+    <a class="btn btn-lg mt12" id="waLink" href="#" target="_blank" rel="noopener" style="background:#128C7E;color:#fff"><svg><use href="#i-whatsapp"/></svg><span>إرسال الطلب على واتساب</span></a>
+    <div class="two mt8">
+      <button class="btn btn-soft" id="doneCopy" type="button" style="padding:11px"><svg><use href="#i-copy"/></svg><span>نسخ</span></button>
+      <button class="btn btn-ghost" id="doneOrders" type="button" style="padding:11px"><svg><use href="#i-clipboard"/></svg><span>متابعة الطلب</span></button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<style>.icf{stroke:#2C332F;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.ico{fill:none;stroke:#2C332F;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}</style>
+<symbol id="i-store" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M12 26v24h40V26"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M9 26l4-12h38l4 12a7 7 0 0 1-13 2 7 7 0 0 1-13 0 7 7 0 0 1-13 0 7 7 0 0 1-7-2z"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M26 50V36h12v14"/></symbol>
+<symbol id="i-bag" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M16 22h32l3 30H13z"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M24 26v-6a8 8 0 0 1 16 0v6"/></symbol>
+<symbol id="i-zap" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M34 8L16 36h12l-2 20 20-30H34z"/></symbol>
+<symbol id="i-clipboard" viewBox="0 0 64 64"><rect fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" x="14" y="12" width="36" height="44" rx="6"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M24 12V9h16v3"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M22 26h20M22 36h20M22 46h12"/></symbol>
+<symbol id="i-search" viewBox="0 0 64 64"><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="28" cy="28" r="14"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M38 38l12 12"/></symbol>
+<symbol id="i-x" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M18 18l28 28M46 18L18 46"/></symbol>
+<symbol id="i-plus" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M32 14v36M14 32h36"/></symbol>
+<symbol id="i-minus" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M14 32h36"/></symbol>
+<symbol id="i-trash" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M12 18h40"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M24 18v-6h16v6"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M18 18l3 34h22l3-34"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M28 28v16M36 28v16"/></symbol>
+<symbol id="i-heart" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M32 50S12 38 12 26a10 10 0 0 1 20-4 10 10 0 0 1 20 4c0 12-20 24-20 24z"/></symbol>
+<symbol id="i-star" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M32 10l6.5 14 15 1.5-11 10 3 15L32 43l-13.5 7.5 3-15-11-10 15-1.5z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 64 64"><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="32" cy="32" r="22"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M32 18v14l10 7"/></symbol>
+<symbol id="i-pin" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M32 56s18-16 18-30a18 18 0 0 0-36 0c0 14 18 30 18 30z"/><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="32" cy="26" r="7"/></symbol>
+<symbol id="i-phone" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M22 10l8 12-6 6a30 30 0 0 0 12 12l6-6 12 8-4 10c-2 4-22 0-34-12S10 12 14 10z"/></symbol>
+<symbol id="i-left" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M38 14L20 32l18 18"/></symbol>
+<symbol id="i-right" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M26 14l18 18-18 18"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M12 32h38"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M36 18l14 14-14 14"/></symbol>
+<symbol id="i-settings" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M10 20h16M38 20h16M10 32h6M28 32h26M10 44h20M42 44h12"/><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="32" cy="20" r="6"/><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="22" cy="32" r="6"/><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="36" cy="44" r="6"/></symbol>
+<symbol id="i-check" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M12 34l14 14 26-30"/></symbol>
+<symbol id="i-check-circle" viewBox="0 0 64 64"><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="32" cy="32" r="24"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M20 33l9 9 16-19"/></symbol>
+<symbol id="i-send" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M56 8L28 36"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M56 8L38 56l-10-20-20-10z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 64 64"><rect fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" x="22" y="22" width="30" height="30" rx="5"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M42 22v-8a4 4 0 0 0-4-4H16a4 4 0 0 0-4 4v22a4 4 0 0 0 4 4h6"/></symbol>
+<symbol id="i-download" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M32 10v30"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M18 28l14 14 14-14"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M12 50v4h40v-4"/></symbol>
+<symbol id="i-grid" viewBox="0 0 64 64"><rect fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" x="10" y="10" width="18" height="18" rx="4"/><rect fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" x="36" y="10" width="18" height="18" rx="4"/><rect fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" x="10" y="36" width="18" height="18" rx="4"/><rect fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" x="36" y="36" width="18" height="18" rx="4"/></symbol>
+<symbol id="i-bike" viewBox="0 0 64 64"><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="16" cy="44" r="11"/><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="48" cy="44" r="11"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M16 44l10-18h14l8 18"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M26 26h12M34 12h8"/></symbol>
+<symbol id="i-map" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M8 16l16-6 16 6 16-6v38l-16 6-16-6-16 6z"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M24 10v38M40 16v38"/></symbol>
+<symbol id="i-package" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M32 8l22 11v26L32 56 10 45V19z"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M10 19l22 11 22-11M32 30v26"/></symbol>
+<symbol id="i-edit" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M14 50l2-12 28-28 10 10-28 28z"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M36 18l10 10"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M32 8l5 15 15 5-15 5-5 15-5-15-15-5 15-5z"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M50 42l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></symbol>
+<symbol id="i-info" viewBox="0 0 64 64"><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="32" cy="32" r="24"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M32 28v16"/><circle fill="currentColor" cx="32" cy="19" r="2.6"/></symbol>
+<symbol id="i-cart" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M8 12h8l6 26h26l6-18H20"/><circle fill="currentColor" cx="26" cy="50" r="4"/><circle fill="currentColor" cx="44" cy="50" r="4"/></symbol>
+<symbol id="i-whatsapp" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M14 52l3-11a20 20 0 1 1 8 8z"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M24 26c0 9 8 15 14 15 4 0 5-4 2-6l-4-2-3 3c-3-1-5-3-6-6l3-3-2-4c-2-3-4-2-4 3z"/></symbol>
+<symbol id="i-filter" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M10 14h44L38 34v16l-12 6V34z"/></symbol>
+<symbol id="i-share" viewBox="0 0 64 64"><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="46" cy="16" r="8"/><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="18" cy="32" r="8"/><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="46" cy="48" r="8"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M25 28l14-8M25 36l14 8"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 64 64"><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M52 32a20 20 0 1 1-6-14"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M52 10v12H40"/></symbol>
+<symbol id="i-location" viewBox="0 0 64 64"><circle fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" cx="32" cy="32" r="8"/><path fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" d="M32 6v10M32 48v10M6 32h10M48 32h10"/></symbol>
+<symbol id="ic-milk" viewBox="0 0 64 64"><path class="icf" fill="#FFFFFF" d="M22 24h20v29a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4z"/><path class="icf" fill="#A9D8CE" d="M22 24l4-12h12l4 12"/><path class="icf" fill="#17756B" d="M22 33h20v10H22z"/></symbol>
+<symbol id="ic-eggs" viewBox="0 0 64 64"><ellipse class="icf" fill="#FFFFFF" cx="21" cy="32" rx="8" ry="9"/><ellipse class="icf" fill="#FFFFFF" cx="32" cy="29" rx="8" ry="9"/><ellipse class="icf" fill="#FFFFFF" cx="43" cy="32" rx="8" ry="9"/><ellipse class="icf" fill="#F4E7CE" cx="32" cy="44" rx="23" ry="9"/></symbol>
+<symbol id="ic-cheese" viewBox="0 0 64 64"><path class="icf" fill="#F2C94C" d="M10 44l32-24 12 6v18z"/><circle class="ico" cx="26" cy="37" r="3"/><circle class="ico" cx="40" cy="41" r="2.5"/></symbol>
+<symbol id="ic-rice" viewBox="0 0 64 64"><path class="icf" fill="#F4E7CE" d="M20 18h24l3 10v24a4 4 0 0 1-4 4H21a4 4 0 0 1-4-4V28z"/><path class="ico" d="M20 18c5 5 19 5 24 0"/><path class="icf" fill="#17756B" d="M24 34h16v9H24z"/></symbol>
+<symbol id="ic-pasta" viewBox="0 0 64 64"><path class="ico" d="M14 32c0 13 8 20 18 20s18-7 18-20"/><path class="icf" fill="#F2C94C" d="M15 32h34a17 13 0 0 1-34 0z"/><path class="ico" d="M22 28c3-4 6-2 8-6M32 28c3-4 6-2 8-6"/></symbol>
+<symbol id="ic-oil" viewBox="0 0 64 64"><path class="icf" fill="#F2C94C" d="M26 9h12v9l4 6v27a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4V24l4-6z"/><path class="ico" d="M22 30h20"/><path class="ico" d="M29 41c0 4 6 4 6 0"/></symbol>
+<symbol id="ic-sugar" viewBox="0 0 64 64"><path class="icf" fill="#FFFFFF" d="M17 20h30v30a4 4 0 0 1-4 4H21a4 4 0 0 1-4-4z"/><path class="ico" d="M17 20c4-5 26-5 30 0"/><rect class="icf" fill="#A9D8CE" x="23" y="30" width="9" height="9" rx="2"/><rect class="icf" fill="#A9D8CE" x="33" y="36" width="8" height="8" rx="2"/></symbol>
+<symbol id="ic-tea" viewBox="0 0 64 64"><rect class="icf" fill="#C9584A" x="15" y="18" width="34" height="34" rx="5"/><rect class="icf" fill="#F4E7CE" x="21" y="26" width="22" height="15" rx="3"/><path class="icf" fill="#6FA36B" d="M32 32c3-4 6-2 6 1s-4 5-6 6c-2-1-6-3-6-6s3-5 6-1z"/><path class="ico" d="M15 23h34"/></symbol>
+<symbol id="ic-flour" viewBox="0 0 64 64"><path class="icf" fill="#F4E7CE" d="M18 14h28v38a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4z"/><path class="ico" d="M18 24h28M26 34h12M26 42h12"/></symbol>
+<symbol id="ic-water" viewBox="0 0 64 64"><path class="icf" fill="#A9D8CE" d="M27 7h10v11l4 6v27a4 4 0 0 1-4 4H27a4 4 0 0 1-4-4V24l4-6z"/><path class="ico" d="M23 34h18"/><path class="icf" fill="#FFFFFF" d="M27 18h10v6H27z"/></symbol>
+<symbol id="ic-detergent" viewBox="0 0 64 64"><path class="icf" fill="#6C9BD1" d="M22 22h20v32a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4z"/><path class="ico" d="M27 22v-9h8"/><path class="icf" fill="#FFFFFF" d="M26 33h12v12H26z"/></symbol>
+<symbol id="ic-bread" viewBox="0 0 64 64"><ellipse class="icf" fill="#E3A34A" cx="32" cy="40" rx="21" ry="11"/><ellipse class="icf" fill="#F4E7CE" cx="32" cy="30" rx="21" ry="11"/><path class="ico" d="M20 28c4 3 8 3 12 0M34 32c4 3 8 3 10 0"/></symbol>
+<symbol id="ic-tomato" viewBox="0 0 64 64"><circle class="icf" fill="#C9584A" cx="32" cy="38" r="18"/><path class="icf" fill="#6FA36B" d="M32 22l-9-7 7 9-10 1 10 3 2 6 2-6 10-3-10-1 7-9z"/></symbol>
+<symbol id="ic-banana" viewBox="0 0 64 64"><path class="icf" fill="#F2C94C" d="M14 18c0 22 12 32 30 32 6 0 8-5 4-7-14-4-22-12-24-25-1-6-10-6-10 0z"/><path class="ico" d="M16 16l7 5"/></symbol>
+<symbol id="ic-yogurt" viewBox="0 0 64 64"><path class="icf" fill="#FFFFFF" d="M18 24h28l-3 28a4 4 0 0 1-4 3H25a4 4 0 0 1-4-3z"/><rect class="icf" fill="#17756B" x="16" y="15" width="32" height="9" rx="4"/></symbol>
+<symbol id="ic-tuna" viewBox="0 0 64 64"><rect class="icf" fill="#A9D8CE" x="16" y="20" width="32" height="28" rx="7"/><ellipse class="icf" fill="#FFFFFF" cx="32" cy="20" rx="16" ry="6"/><path class="ico" d="M32 33v6M29 36h6"/></symbol>
+<symbol id="ic-chips" viewBox="0 0 64 64"><path class="icf" fill="#E3A34A" d="M20 13h24l-2 39a4 4 0 0 1-4 3H26a4 4 0 0 1-4-3z"/><path class="ico" d="M20 13l6 7M44 13l-6 7"/><path class="icf" fill="#C9584A" d="M24 29h16v13H24z"/></symbol>
+<symbol id="ic-tissue" viewBox="0 0 64 64"><rect class="icf" fill="#FFFFFF" x="18" y="16" width="28" height="36" rx="9"/><ellipse class="ico" cx="32" cy="16" rx="14" ry="4.5"/><path class="icf" fill="#FFFFFF" d="M46 22c6 2 6 10 2 12-3 1-6-1-4-4 1-2 2-4 2-8z"/><path class="ico" d="M25 30h14M25 38h10"/></symbol>
+<symbol id="ic-juice" viewBox="0 0 64 64"><path class="icf" fill="#E3A34A" d="M20 22h24v32a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4z"/><path class="ico" d="M20 22l6-9h16l2 9M40 7l-6 11"/><path class="icf" fill="#FFFFFF" d="M24 31h16v11H24z"/></symbol>
+<symbol id="ic-chicken" viewBox="0 0 64 64"><ellipse class="icf" fill="#E3A34A" cx="36" cy="24" rx="16" ry="13" transform="rotate(-16 36 24)"/><path class="ico" d="M30 22c4-3 8-1 9 3"/><path class="icf" fill="#F4E7CE" d="M27 36l-8 8 6 6 8-8z"/><circle class="icf" fill="#F4E7CE" cx="15" cy="50" r="4"/><circle class="icf" fill="#F4E7CE" cx="21" cy="56" r="4"/></symbol>
+<symbol id="ic-mortadella" viewBox="0 0 64 64"><circle class="icf" fill="#F4E7CE" cx="22" cy="40" r="12"/><circle class="icf" fill="#D97757" cx="38" cy="27" r="14"/><circle class="ico" cx="38" cy="27" r="5"/></symbol>
+<symbol id="ic-note" viewBox="0 0 64 64"><rect class="icf" fill="#FFFFFF" x="14" y="9" width="36" height="46" rx="7"/><path class="ico" d="M22 21h20M22 31h20M22 41h12"/></symbol>
+<symbol id="ic-dates" viewBox="0 0 64 64"><ellipse class="icf" fill="#8A6244" cx="22" cy="34" rx="8" ry="10"/><ellipse class="icf" fill="#8A6244" cx="42" cy="34" rx="8" ry="10"/><ellipse class="icf" fill="#8A6244" cx="32" cy="40" rx="9" ry="11"/><path class="ico" d="M32 30c0-8 5-12 10-14"/></symbol>
+<symbol id="ic-grill" viewBox="0 0 64 64"><path class="ico" d="M6 26h52"/><rect class="icf" fill="#D97757" x="14" y="18" width="12" height="16" rx="3"/><rect class="icf" fill="#8A6244" x="28" y="18" width="12" height="16" rx="3"/><rect class="icf" fill="#D97757" x="42" y="18" width="12" height="16" rx="3"/><path class="ico" d="M14 40c6 6 30 6 36 0"/></symbol>
+<symbol id="ic-kofta" viewBox="0 0 64 64"><path class="ico" d="M6 32h52"/><ellipse class="icf" fill="#8A6244" cx="20" cy="32" rx="9" ry="6"/><ellipse class="icf" fill="#8A6244" cx="36" cy="32" rx="9" ry="6"/><path class="ico" d="M14 44c8 5 28 5 36 0"/></symbol>
+<symbol id="ic-broast" viewBox="0 0 64 64"><path class="icf" fill="#FFFFFF" d="M17 27h30l-4 24a4 4 0 0 1-4 3H25a4 4 0 0 1-4-3z"/><path class="icf" fill="#C9584A" d="M17 27h30v6H17z"/><circle class="icf" fill="#E3A34A" cx="26" cy="21" r="6.5"/><circle class="icf" fill="#E3A34A" cx="38" cy="21" r="6.5"/><circle class="icf" fill="#E3A34A" cx="32" cy="13" r="6.5"/></symbol>
+<symbol id="ic-sandwich" viewBox="0 0 64 64"><path class="icf" fill="#F4E7CE" d="M14 30c0-9 8-14 18-14s18 5 18 14z"/><path class="icf" fill="#6FA36B" d="M16 30h32v6H16z"/><path class="icf" fill="#D97757" d="M16 36h32v6H16z"/><path class="icf" fill="#F4E7CE" d="M14 42h36c0 6-8 8-18 8s-18-2-18-8z"/></symbol>
+<symbol id="ic-fries" viewBox="0 0 64 64"><path class="icf" fill="#C9584A" d="M16 28h32l-4 24a4 4 0 0 1-4 3H24a4 4 0 0 1-4-3z"/><path class="icf" fill="#F2C94C" d="M22 28V14h5v14M32 28V10h5v18M42 28V16h5v12z"/><path class="ico" d="M24 40h16"/></symbol>
+<symbol id="ic-koshary" viewBox="0 0 64 64"><path class="icf" fill="#FFFFFF" d="M12 30h40a20 16 0 0 1-40 0z"/><path class="ico" d="M12 30c0-6 40-6 40 0"/><path class="icf" fill="#F2C94C" d="M20 26c4-4 20-4 24 0-4 4-20 4-24 0z"/><circle class="icf" fill="#C9584A" cx="32" cy="24" r="5"/></symbol>
+<symbol id="ic-feteer" viewBox="0 0 64 64"><ellipse class="icf" fill="#F4E7CE" cx="32" cy="34" rx="24" ry="16"/><path class="ico" d="M32 34c-8 0-12-4-12-8s14-6 14 0-6 8-14 8 6 6 14 6"/><path class="icf" fill="#E3A34A" d="M22 50h20v4H22z"/></symbol>
+<symbol id="ic-pizza" viewBox="0 0 64 64"><path class="icf" fill="#E3A34A" d="M32 8l22 40a3 3 0 0 1-3 4H13a3 3 0 0 1-3-4z"/><path class="icf" fill="#C9584A" d="M32 20l12 22H20z"/><circle class="icf" fill="#F4E7CE" cx="32" cy="36" r="4"/><path class="ico" d="M10 48h44"/></symbol>
+<symbol id="ic-falafel" viewBox="0 0 64 64"><path class="icf" fill="#F4E7CE" d="M16 30h32l-3 18H19z"/><circle class="icf" fill="#8A6244" cx="24" cy="28" r="7"/><circle class="icf" fill="#8A6244" cx="38" cy="26" r="7"/><circle class="icf" fill="#8A6244" cx="31" cy="34" r="7"/></symbol>
+<symbol id="ic-liver" viewBox="0 0 64 64"><path class="icf" fill="#F4E7CE" d="M14 34c0-10 8-16 18-16s18 6 18 16z"/><path class="icf" fill="#8A6244" d="M18 34h28v6H18z"/><path class="icf" fill="#D97757" d="M18 40h28v4H18z"/><path class="icf" fill="#F4E7CE" d="M14 44h36c0 5-8 8-18 8s-18-3-18-8z"/></symbol>
+<symbol id="ic-salad" viewBox="0 0 64 64"><path class="icf" fill="#FFFFFF" d="M12 30h40a20 16 0 0 1-40 0z"/><path class="icf" fill="#6FA36B" d="M20 26c4-8 10-4 12 0 3-6 9-6 12 0-4 4-20 4-24 0z"/><circle class="icf" fill="#C9584A" cx="28" cy="24" r="3"/></symbol>
+<symbol id="ic-soda" viewBox="0 0 64 64"><path class="icf" fill="#C9584A" d="M24 20h16v32a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4z"/><path class="ico" d="M24 28h16M36 20V8h6"/><path class="icf" fill="#FFFFFF" d="M27 34h10v9H27z"/></symbol>
+<symbol id="ic-fish" viewBox="0 0 64 64"><path class="icf" fill="#6C9BD1" d="M10 34c8-12 26-14 38-2-12 12-30 10-38 2z"/><path class="icf" fill="#A9D8CE" d="M48 32l8-10v24z"/><circle class="ico" cx="20" cy="32" r="2"/></symbol>
+<symbol id="ic-samosa" viewBox="0 0 64 64"><path class="icf" fill="#E3A34A" d="M14 46l18-30 18 30z"/><path class="ico" d="M22 40h20"/></symbol>
+<symbol id="ic-pill" viewBox="0 0 64 64"><g transform="rotate(-35 32 32)"><rect class="icf" fill="#FFFFFF" x="16" y="24" width="32" height="16" rx="8"/><path class="icf" fill="#C9584A" d="M16 32a8 8 0 0 1 8-8h8v16h-8a8 8 0 0 1-8-8z"/></g></symbol>
+<symbol id="ic-vitamins" viewBox="0 0 64 64"><rect class="icf" fill="#FFFFFF" x="18" y="20" width="28" height="34" rx="6"/><rect class="icf" fill="#6FA36B" x="16" y="12" width="32" height="9" rx="4"/><circle class="icf" fill="#F2C94C" cx="27" cy="36" r="5"/><circle class="icf" fill="#E3A34A" cx="39" cy="44" r="4"/></symbol>
+<symbol id="ic-syrup" viewBox="0 0 64 64"><path class="icf" fill="#D97757" d="M24 24h16v26a4 4 0 0 1-4 4H28a4 4 0 0 1-4-4z"/><rect class="icf" fill="#FFFFFF" x="20" y="12" width="24" height="10" rx="3"/><path class="ico" d="M28 36h8"/></symbol>
+<symbol id="ic-bandage" viewBox="0 0 64 64"><g transform="rotate(-30 32 32)"><rect class="icf" fill="#F4E7CE" x="12" y="24" width="40" height="16" rx="6"/><rect class="icf" fill="#FFFFFF" x="25" y="26" width="14" height="12" rx="2"/><circle class="ico" cx="29" cy="30" r="1"/><circle class="ico" cx="35" cy="34" r="1"/></g></symbol>
+<symbol id="ic-thermometer" viewBox="0 0 64 64"><rect class="icf" fill="#FFFFFF" x="26" y="8" width="12" height="36" rx="6"/><circle class="icf" fill="#C9584A" cx="32" cy="48" r="8"/><path class="ico" d="M32 22v20"/><path class="ico" d="M36 18h5M36 26h5"/></symbol>
+<symbol id="ic-eyedrops" viewBox="0 0 64 64"><path class="icf" fill="#6C9BD1" d="M26 26h12v20a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4z"/><path class="icf" fill="#FFFFFF" d="M28 12h8v14h-8z"/><path class="ico" d="M32 8h8"/></symbol>
+<symbol id="ic-mask" viewBox="0 0 64 64"><path class="icf" fill="#A9D8CE" d="M13 22c11-4 27-4 38 0v9c0 9-10 16-19 16s-19-7-19-16z"/><path class="ico" d="M21 26c7 2 15 2 22 0M21 34c7 2 15 2 22 0M21 42c7 2 15 2 22 0"/></symbol>
+<symbol id="ic-wipes" viewBox="0 0 64 64"><path class="icf" fill="#6FA36B" d="M16 22h32v28a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4z"/><path class="icf" fill="#FFFFFF" d="M26 22c0-6 4-10 10-10s8 4 4 6-8 2-8 4z"/><path class="ico" d="M22 36h20"/></symbol>
+<symbol id="ic-diapers" viewBox="0 0 64 64"><path class="icf" fill="#FFFFFF" d="M16 18h32l-2 22c0 8-8 14-14 14s-14-6-14-14z"/><path class="ico" d="M16 30c8 4 24 4 32 0"/><path class="icf" fill="#A9D8CE" d="M26 38h12v8H26z"/></symbol>
+<symbol id="ic-babymilk" viewBox="0 0 64 64"><path class="icf" fill="#FFFFFF" d="M24 22h16v28a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4z"/><path class="icf" fill="#E3A34A" d="M28 10h8v12h-8z"/><path class="icf" fill="#6C9BD1" d="M27 28h10v8H27z"/><path class="ico" d="M32 10V6h8"/></symbol>
+<symbol id="ic-shampoo" viewBox="0 0 64 64"><path class="icf" fill="#6C9BD1" d="M22 24h20v28a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4z"/><path class="ico" d="M28 24v-8h10a4 4 0 0 0 4-4"/><path class="icf" fill="#FFFFFF" d="M26 34h12v10H26z"/></symbol>
+<symbol id="ic-toothpaste" viewBox="0 0 64 64"><path class="icf" fill="#FFFFFF" d="M14 26h36v12H14z"/><path class="icf" fill="#17756B" d="M50 26h6v12h-6z"/><path class="icf" fill="#A9D8CE" d="M8 30h6v4H8z"/><path class="ico" d="M22 32h16"/></symbol>
+<symbol id="ic-cream" viewBox="0 0 64 64"><path class="icf" fill="#F4E7CE" d="M18 24h28v24a6 6 0 0 1-6 6H24a6 6 0 0 1-6-6z"/><rect class="icf" fill="#D97757" x="16" y="14" width="32" height="10" rx="4"/><path class="ico" d="M26 40h12"/></symbol>
+<symbol id="ic-coffeeturk" viewBox="0 0 64 64"><path class="icf" fill="#E3A34A" d="M14 26h26l-3 22a6 6 0 0 1-6 5H23a6 6 0 0 1-6-5z"/><path class="ico" d="M40 30h8a5 5 0 0 1 0 10h-9"/><path class="ico" d="M18 22c2-4 4-2 5-6M30 22c2-4 4-2 5-6"/></symbol>
+<symbol id="ic-espresso" viewBox="0 0 64 64"><path class="icf" fill="#FFFFFF" d="M16 22h24l-2 18a6 6 0 0 1-6 5H24a6 6 0 0 1-6-5z"/><path class="icf" fill="#8A6244" d="M18 26h20l-1 8H19z"/><path class="ico" d="M40 26h6a4 4 0 0 1 0 8h-6"/><path class="ico" d="M12 50h40"/></symbol>
+<symbol id="ic-cappuccino" viewBox="0 0 64 64"><path class="icf" fill="#FFFFFF" d="M14 26h28l-2 18a7 7 0 0 1-7 6H23a7 7 0 0 1-7-6z"/><path class="icf" fill="#F4E7CE" d="M15 26h26l-1 6H16z"/><path class="ico" d="M42 30h6a5 5 0 0 1 0 10h-7"/><path class="ico" d="M10 52h42"/></symbol>
+<symbol id="ic-icedcoffee" viewBox="0 0 64 64"><path class="icf" fill="#A9D8CE" d="M20 20h24l-3 30a4 4 0 0 1-4 4H27a4 4 0 0 1-4-4z"/><path class="icf" fill="#8A6244" d="M22 32h20v8H22z"/><path class="ico" d="M36 20l6-12"/><rect class="icf" fill="#FFFFFF" x="24" y="12" width="7" height="7" rx="2"/></symbol>
+<symbol id="ic-teacup" viewBox="0 0 64 64"><path class="icf" fill="#A9D8CE" d="M20 18h24l-2 26a5 5 0 0 1-5 4H27a5 5 0 0 1-5-4z"/><path class="icf" fill="#E3A34A" d="M21 30h22v8H21z"/><path class="ico" d="M14 54h36"/><path class="ico" d="M26 12c0-4 4-4 4-8"/></symbol>
+<symbol id="ic-milkshake" viewBox="0 0 64 64"><path class="icf" fill="#F4E7CE" d="M20 22h24l-3 26a4 4 0 0 1-4 4H27a4 4 0 0 1-4-4z"/><path class="icf" fill="#FFFFFF" d="M22 22c2-8 8-10 10-6 2-6 10-4 10 6z"/><path class="ico" d="M38 14l6-8"/><circle class="icf" fill="#C9584A" cx="32" cy="14" r="4"/></symbol>
+<symbol id="ic-freshjuice" viewBox="0 0 64 64"><path class="icf" fill="#E3A34A" d="M20 20h24l-3 28a4 4 0 0 1-4 4H27a4 4 0 0 1-4-4z"/><path class="icf" fill="#F2C94C" d="M22 34h20v8H22z"/><circle class="icf" fill="#E3A34A" cx="42" cy="16" r="8"/><path class="ico" d="M42 8v16M34 16h16"/></symbol>
+<symbol id="ic-lemonmint" viewBox="0 0 64 64"><path class="icf" fill="#A9D8CE" d="M20 18h24l-3 30a4 4 0 0 1-4 4H27a4 4 0 0 1-4-4z"/><path class="icf" fill="#F2C94C" d="M24 30h16v10H24z"/><path class="icf" fill="#6FA36B" d="M34 16c4-4 8-2 8 2s-6 6-8 4z"/><path class="ico" d="M26 12c2-4 6-4 8 0"/></symbol>
+<symbol id="ic-cake" viewBox="0 0 64 64"><path class="icf" fill="#F4E7CE" d="M14 30h36v16a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z"/><path class="icf" fill="#D97757" d="M14 30c0-6 36-6 36 0v6c0-4-36-4-36 0z"/><path class="ico" d="M14 40h36"/><circle class="icf" fill="#C9584A" cx="32" cy="22" r="5"/></symbol>
+<symbol id="ic-waffle" viewBox="0 0 64 64"><rect class="icf" fill="#E3A34A" x="12" y="16" width="40" height="34" rx="8"/><path class="ico" d="M24 16v34M40 16v34M12 27h40M12 39h40"/></symbol>
+<symbol id="ic-pancake" viewBox="0 0 64 64"><ellipse class="icf" fill="#E3A34A" cx="32" cy="44" rx="22" ry="8"/><ellipse class="icf" fill="#F2C94C" cx="32" cy="37" rx="22" ry="8"/><ellipse class="icf" fill="#E3A34A" cx="32" cy="30" rx="22" ry="8"/><path class="icf" fill="#8A6244" d="M22 24c4-6 16-6 20 0-4 4-16 4-20 0z"/></symbol>
+<symbol id="ic-croissant" viewBox="0 0 64 64"><path class="icf" fill="#E3A34A" d="M8 38c4-16 14-24 24-24s20 8 24 24c-8-6-14-2-24-2s-16-4-24 2z"/><path class="ico" d="M22 24c2 8 2 12 0 14M42 24c-2 8-2 12 0 14"/></symbol>
+<symbol id="ic-icecream" viewBox="0 0 64 64"><path class="icf" fill="#E3A34A" d="M18 32h28L34 56a3 3 0 0 1-5 0z"/><circle class="icf" fill="#F4E7CE" cx="26" cy="24" r="10"/><circle class="icf" fill="#D97757" cx="38" cy="24" r="10"/><path class="ico" d="M24 36h16M26 44h12"/></symbol>
+</svg>
+
+<script>/* ================= DATA — المحلات والأصناف (عدّل هنا فقط) ================= */
+var DATA = {"places":[{"id":"p1","icon":"bread","name":"هايبر النيل","cat":"market","demo":true,"addr":"شارع الجيش، وسط شربين","phone":"01000000001","hours":"9 ص – 1 ص","open24":false,"rating":4.6,"items":[{"id":"p1-1","name":"لبن طازج 1 لتر","section":"ألبان","price":48,"icon":"milk","note":"عبوة كرتون"},{"id":"p1-2","name":"بيض أحمر 30 بيضة","section":"ألبان","price":145,"icon":"eggs","note":"طبق كامل"},{"id":"p1-3","name":"جبنة بيضاء 250 جم","section":"ألبان","price":85,"icon":"cheese","note":"مالح وسط"},{"id":"p1-4","name":"أرز مصري 1 كجم","section":"بقالة","price":42,"icon":"rice","note":"معبأ"},{"id":"p1-5","name":"مكرونة 400 جم","section":"بقالة","price":22,"icon":"pasta","note":"بيني"},{"id":"p1-6","name":"زيت عباد الشمس 1 لتر","section":"بقالة","price":95,"icon":"oil","note":""},{"id":"p1-7","name":"سكر 1 كجم","section":"بقالة","price":45,"icon":"sugar","note":""},{"id":"p1-8","name":"شاي 250 جم","section":"مشروبات","price":90,"icon":"tea","note":"ناعم"},{"id":"p1-9","name":"دقيق فاخر 1 كجم","section":"بقالة","price":30,"icon":"flour","note":""},{"id":"p1-10","name":"مياه معدنية 1.5 لتر","section":"مشروبات","price":8,"icon":"water","note":""},{"id":"p1-11","name":"مسحوق غسيل 2.5 كجم","section":"منظفات","price":210,"icon":"detergent","note":"أوتوماتيك"},{"id":"p1-12","name":"عيش بلدي 5 أرغفة","section":"مخبوزات","price":20,"icon":"bread","note":"طازج"},{"id":"p1-13","name":"طماطم 1 كجم","section":"خضار وفاكهة","price":25,"icon":"tomato","note":"يومي"},{"id":"p1-14","name":"موز 1 كجم","section":"خضار وفاكهة","price":35,"icon":"banana","note":""}]},{"id":"p2","icon":"milk","name":"سوق البلد ماركت","cat":"market","demo":true,"addr":"شارع 23 يوليو، شربين","phone":"01000000002","hours":"8 ص – 12 م","open24":false,"rating":4.4,"items":[{"id":"p2-1","name":"لبن معلب 1 لتر","section":"ألبان","price":42,"icon":"milk","note":""},{"id":"p2-2","name":"بيض بلدي 15 بيضة","section":"ألبان","price":90,"icon":"eggs","note":""},{"id":"p2-3","name":"جبنة رومي 250 جم","section":"ألبان","price":135,"icon":"cheese","note":"قديم"},{"id":"p2-4","name":"زبادي 400 جم","section":"ألبان","price":45,"icon":"yogurt","note":""},{"id":"p2-5","name":"تونة 140 جم","section":"بقالة","price":60,"icon":"tuna","note":"قطع"},{"id":"p2-6","name":"شيبسي عائلي","section":"سناكس","price":15,"icon":"chips","note":""},{"id":"p2-7","name":"مناديل مطبخ","section":"منظفات","price":45,"icon":"tissue","note":"2 رول"},{"id":"p2-8","name":"عصير مانجو 1 لتر","section":"مشروبات","price":35,"icon":"juice","note":""},{"id":"p2-9","name":"فراخ كاملة 1 كجم","section":"لحوم","price":165,"icon":"chicken","note":"مجمدة"},{"id":"p2-10","name":"مرتديلا 250 جم","section":"لحوم","price":70,"icon":"mortadella","note":"بالفستق"},{"id":"p2-11","name":"بلح سيوي 1 كجم","section":"خضار وفاكهة","price":120,"icon":"dates","note":""}]},{"id":"p3","icon":"tomato","name":"ماركت السلام","cat":"market","demo":true,"addr":"منطقة السلك، شربين","phone":"01000000003","hours":"24 ساعة","open24":true,"rating":4.2,"items":[{"id":"p3-1","name":"لبن 1 لتر","section":"ألبان","price":45,"icon":"milk","note":""},{"id":"p3-2","name":"بيض 30 بيضة","section":"ألبان","price":140,"icon":"eggs","note":""},{"id":"p3-3","name":"جبنة بيضاء 250 جم","section":"ألبان","price":80,"icon":"cheese","note":""},{"id":"p3-4","name":"أرز 1 كجم","section":"بقالة","price":40,"icon":"rice","note":""},{"id":"p3-5","name":"زيت 1 لتر","section":"بقالة","price":92,"icon":"oil","note":""},{"id":"p3-6","name":"سكر 1 كجم","section":"بقالة","price":44,"icon":"sugar","note":""},{"id":"p3-7","name":"مياه 1.5 لتر","section":"مشروبات","price":7,"icon":"water","note":""},{"id":"p3-8","name":"مسحوق غسيل 1 كجم","section":"منظفات","price":95,"icon":"detergent","note":""},{"id":"p3-9","name":"فينو 6 قطع","section":"مخبوزات","price":15,"icon":"bread","note":""},{"id":"p3-10","name":"طماطم 1 كجم","section":"خضار وفاكهة","price":22,"icon":"tomato","note":""},{"id":"p3-11","name":"فراخ 1 كجم","section":"لحوم","price":160,"icon":"chicken","note":""},{"id":"p3-12","name":"شاي 250 جم","section":"مشروبات","price":85,"icon":"tea","note":""}]},{"id":"p4","icon":"grill","name":"مطعم أبو طارق للمشويات","cat":"restaurant","demo":true,"addr":"شارع المركز، شربين","phone":"01000000004","hours":"12 م – 2 ص","open24":false,"rating":4.7,"items":[{"id":"p4-1","name":"مشكل مشويات (نفر)","section":"مشويات","price":320,"icon":"grill","note":"كباب وكفتة وفرخة"},{"id":"p4-2","name":"كفتة مشوية (نفر)","section":"مشويات","price":180,"icon":"kofta","note":"مع عيش وطحينة"},{"id":"p4-3","name":"ربع فرخة مشوية","section":"مشويات","price":165,"icon":"chicken","note":""},{"id":"p4-4","name":"حمام محشي (فرد)","section":"مشويات","price":220,"icon":"grill","note":"بالأرز"},{"id":"p4-5","name":"أرز معمر","section":"إضافات","price":45,"icon":"rice","note":"باللبن"},{"id":"p4-6","name":"سلطة خضراء","section":"إضافات","price":30,"icon":"salad","note":""},{"id":"p4-7","name":"طحينة","section":"إضافات","price":20,"icon":"salad","note":""},{"id":"p4-8","name":"بيبسي 1 لتر","section":"مشروبات","price":25,"icon":"soda","note":""},{"id":"p4-9","name":"مياه معدنية","section":"مشروبات","price":8,"icon":"water","note":""}]},{"id":"p5","icon":"broast","name":"بروست الدلتا","cat":"restaurant","demo":true,"addr":"ترعة البلمون، شربين","phone":"01000000005","hours":"11 ص – 3 ص","open24":false,"rating":4.3,"items":[{"id":"p5-1","name":"وجبة بروست ربع","section":"وجبات","price":165,"icon":"broast","note":"مع بطاطس وعيش"},{"id":"p5-2","name":"وجبة بروست نص","section":"وجبات","price":260,"icon":"broast","note":"مع بطاطس وسلطة"},{"id":"p5-3","name":"وجبة عائلية 8 قطع","section":"وجبات","price":420,"icon":"broast","note":"تكفي 3 أفراد"},{"id":"p5-4","name":"ساندوتش زنجر","section":"ساندوتشات","price":95,"icon":"sandwich","note":"سبايسي"},{"id":"p5-5","name":"تشيكن راب","section":"ساندوتشات","price":85,"icon":"sandwich","note":""},{"id":"p5-6","name":"بطاطس وسط","section":"إضافات","price":45,"icon":"fries","note":""},{"id":"p5-7","name":"كول سلو","section":"إضافات","price":30,"icon":"salad","note":""},{"id":"p5-8","name":"بيبسي 330 مل","section":"مشروبات","price":20,"icon":"soda","note":""}]},{"id":"p6","icon":"koshary","name":"كشري شربين","cat":"restaurant","demo":true,"addr":"شارع رمسيس، شربين","phone":"01000000006","hours":"10 ص – 12 م","open24":false,"rating":4.5,"items":[{"id":"p6-1","name":"كشري وسط","section":"كشري","price":45,"icon":"koshary","note":"بالصوص والدقة"},{"id":"p6-2","name":"كشري كبير","section":"كشري","price":60,"icon":"koshary","note":""},{"id":"p6-3","name":"كشري سوبر","section":"كشري","price":75,"icon":"koshary","note":"بالحمص واللحمة"},{"id":"p6-4","name":"مكرونة بالصوص","section":"أطباق","price":35,"icon":"pasta","note":""},{"id":"p6-5","name":"أرز بالشعرية","section":"أطباق","price":25,"icon":"rice","note":""},{"id":"p6-6","name":"سلطة بلدي","section":"إضافات","price":15,"icon":"salad","note":""},{"id":"p6-7","name":"حمص شام","section":"إضافات","price":20,"icon":"falafel","note":""},{"id":"p6-8","name":"عصير ليمون","section":"مشروبات","price":25,"icon":"juice","note":"طازج"}]},{"id":"p7","icon":"pizza","name":"فطاطري الناصية","cat":"restaurant","demo":true,"addr":"الناصية، شارع الثانوية بنات","phone":"01000000007","hours":"6 ص – 1 ص","open24":false,"rating":4.1,"items":[{"id":"p7-1","name":"فطيرة مشكل جبن","section":"فطير","price":90,"icon":"feteer","note":"وسط"},{"id":"p7-2","name":"فطيرة لحمة مفرومة","section":"فطير","price":130,"icon":"feteer","note":""},{"id":"p7-3","name":"فطيرة سجق","section":"فطير","price":120,"icon":"feteer","note":""},{"id":"p7-4","name":"فطيرة حلو (عسل وقشطة)","section":"فطير","price":110,"icon":"pancake","note":""},{"id":"p7-5","name":"بيتزا مارجريتا","section":"بيتزا","price":120,"icon":"pizza","note":"وسط"},{"id":"p7-6","name":"بيتزا سجق وفراخ","section":"بيتزا","price":160,"icon":"pizza","note":""},{"id":"p7-7","name":"ساندوتش فلافل","section":"ساندوتشات","price":15,"icon":"falafel","note":""},{"id":"p7-8","name":"ساندوتش كبدة","section":"ساندوتشات","price":45,"icon":"liver","note":"إسكندراني"},{"id":"p7-9","name":"شاي","section":"مشروبات","price":15,"icon":"teacup","note":""}]},{"id":"p8","icon":"pill","name":"صيدلية النور","cat":"pharmacy","demo":true,"addr":"شارع الجيش، شربين","phone":"01000000008","hours":"9 ص – 2 ص","open24":false,"rating":4.8,"items":[{"id":"p8-1","name":"باراسيتامول 500 مجم (20 قرص)","section":"أدوية","price":30,"icon":"pill","note":"مسكن وخافض حرارة"},{"id":"p8-2","name":"فيتامين سي فوار","section":"فيتامينات","price":45,"icon":"vitamins","note":"20 قرص"},{"id":"p8-3","name":"شراب كحة للأطفال","section":"أدوية","price":65,"icon":"syrup","note":"120 مل"},{"id":"p8-4","name":"لاصق جروح (20 قطعة)","section":"مستلزمات","price":25,"icon":"bandage","note":""},{"id":"p8-5","name":"مقياس حرارة رقمي","section":"أجهزة","price":220,"icon":"thermometer","note":""},{"id":"p8-6","name":"محلول معالجة الجفاف","section":"أدوية","price":15,"icon":"syrup","note":"كيس"},{"id":"p8-7","name":"قطرة للعين","section":"أدوية","price":55,"icon":"eyedrops","note":"10 مل"},{"id":"p8-8","name":"كمامات طبية (5 قطع)","section":"مستلزمات","price":40,"icon":"mask","note":""},{"id":"p8-9","name":"مناديل مبللة للأطفال","section":"عناية","price":75,"icon":"wipes","note":"72 منديل"},{"id":"p8-10","name":"حفاضات مقاس 3 (30)","section":"عناية","price":180,"icon":"diapers","note":""}]},{"id":"p9","icon":"cream","name":"صيدلية د. سلمى","cat":"pharmacy","demo":true,"addr":"حي السد العالي، شربين","phone":"01000000009","hours":"9 ص – 11 م","open24":false,"rating":4.9,"items":[{"id":"p9-1","name":"مسكن إكسترا (24 قرص)","section":"أدوية","price":55,"icon":"pill","note":""},{"id":"p9-2","name":"حليب أطفال 400 جم","section":"أطفال","price":320,"icon":"babymilk","note":"مرحلة 2"},{"id":"p9-3","name":"شامبو أطفال 400 مل","section":"عناية","price":130,"icon":"shampoo","note":"بدون دموع"},{"id":"p9-4","name":"معجون أسنان 100 مل","section":"عناية","price":65,"icon":"toothpaste","note":"بالفلورايد"},{"id":"p9-5","name":"كريم مرطب 100 مل","section":"عناية","price":150,"icon":"cream","note":"للوجه"},{"id":"p9-6","name":"فيتامين د 50000","section":"فيتامينات","price":60,"icon":"vitamins","note":"4 كبسولات"},{"id":"p9-7","name":"سيروم فيتامين سي","section":"عناية","price":180,"icon":"cream","note":"30 مل"},{"id":"p9-8","name":"مكمل حديد","section":"فيتامينات","price":75,"icon":"pill","note":"20 قرص"},{"id":"p9-9","name":"واقي شمس 50 مل","section":"عناية","price":210,"icon":"cream","note":"SPF 50"}]},{"id":"p10","icon":"mask","name":"صيدلية الحياة","cat":"pharmacy","demo":true,"addr":"شارع فلسطين، شربين","phone":"01000000010","hours":"24 ساعة","open24":true,"rating":4.6,"items":[{"id":"p10-1","name":"مسكن للصداع (20 قرص)","section":"أدوية","price":35,"icon":"pill","note":""},{"id":"p10-2","name":"شراب فيتامينات","section":"فيتامينات","price":85,"icon":"syrup","note":"200 مل"},{"id":"p10-3","name":"حفاضات مقاس 4 (34)","section":"عناية","price":195,"icon":"diapers","note":""},{"id":"p10-4","name":"مناديل مبللة 80","section":"عناية","price":80,"icon":"wipes","note":""},{"id":"p10-5","name":"كمامات (10 قطع)","section":"مستلزمات","price":60,"icon":"mask","note":""},{"id":"p10-6","name":"لاصق طبي","section":"مستلزمات","price":20,"icon":"bandage","note":""},{"id":"p10-7","name":"محلول ملح 500 مل","section":"مستلزمات","price":25,"icon":"water","note":"للجروح"},{"id":"p10-8","name":"كريم للجروح","section":"عناية","price":45,"icon":"cream","note":"30 جم"},{"id":"p10-9","name":"شامبو ضد القشرة","section":"عناية","price":145,"icon":"shampoo","note":"400 مل"},{"id":"p10-10","name":"معجون أسنان أطفال","section":"عناية","price":55,"icon":"toothpaste","note":""}]},{"id":"p11","icon":"cappuccino","name":"كافيه الكورنيش","cat":"cafe","demo":true,"addr":"أرض النادي، شربين","phone":"01000000011","hours":"12 م – 2 ص","open24":false,"rating":4.5,"items":[{"id":"p11-1","name":"قهوة تركي","section":"ساخن","price":30,"icon":"coffeeturk","note":"مظبوط"},{"id":"p11-2","name":"إسبريسو دوبل","section":"ساخن","price":40,"icon":"espresso","note":""},{"id":"p11-3","name":"كابتشينو","section":"ساخن","price":55,"icon":"cappuccino","note":""},{"id":"p11-4","name":"آيس لاتيه","section":"بارد","price":65,"icon":"icedcoffee","note":""},{"id":"p11-5","name":"شاي بالنعناع","section":"ساخن","price":20,"icon":"teacup","note":""},{"id":"p11-6","name":"ميلك شيك شوكولاتة","section":"بارد","price":70,"icon":"milkshake","note":""},{"id":"p11-7","name":"عصير مانجو فريش","section":"بارد","price":60,"icon":"freshjuice","note":""},{"id":"p11-8","name":"ليمون بالنعناع","section":"بارد","price":40,"icon":"lemonmint","note":""},{"id":"p11-9","name":"تشيز كيك","section":"حلويات","price":75,"icon":"cake","note":"قطعة"},{"id":"p11-10","name":"وافل بالشوكولاتة","section":"حلويات","price":85,"icon":"waffle","note":""}]},{"id":"p12","icon":"coffeeturk","name":"قهوة البلد","cat":"cafe","demo":true,"addr":"شارع المركز، شربين","phone":"01000000012","hours":"6 ص – 12 م","open24":false,"rating":4.3,"items":[{"id":"p12-1","name":"قهوة تركي","section":"ساخن","price":25,"icon":"coffeeturk","note":"سادة"},{"id":"p12-2","name":"قهوة فرنساوي","section":"ساخن","price":30,"icon":"coffeeturk","note":"باللبن"},{"id":"p12-3","name":"شاي كشري","section":"ساخن","price":15,"icon":"teacup","note":""},{"id":"p12-4","name":"نسكافيه باللبن","section":"ساخن","price":30,"icon":"cappuccino","note":""},{"id":"p12-5","name":"سحلب بالمكسرات","section":"ساخن","price":40,"icon":"teacup","note":""},{"id":"p12-6","name":"بان كيك بالعسل","section":"حلويات","price":70,"icon":"pancake","note":""},{"id":"p12-7","name":"كرواسون بالشوكولاتة","section":"حلويات","price":40,"icon":"croissant","note":""},{"id":"p12-8","name":"آيس كوفي","section":"بارد","price":55,"icon":"icedcoffee","note":""},{"id":"p12-9","name":"مياه معدنية","section":"بارد","price":8,"icon":"water","note":""}]},{"id":"p13","icon":"cake","name":"حلويات العمدة","cat":"cafe","demo":true,"addr":"شارع الجيش، شربين","phone":"01000000013","hours":"9 ص – 1 ص","open24":false,"rating":4.7,"items":[{"id":"p13-1","name":"كنافة بالقشطة (نصف كيلو)","section":"شرقي","price":180,"icon":"cake","note":"طازة"},{"id":"p13-2","name":"بسبوسة (نصف كيلو)","section":"شرقي","price":90,"icon":"cake","note":""},{"id":"p13-3","name":"بقلاوة (نصف كيلو)","section":"شرقي","price":200,"icon":"cake","note":"بالفستق"},{"id":"p13-4","name":"تشيز كيك (قطعة)","section":"غربي","price":75,"icon":"cake","note":""},{"id":"p13-5","name":"آيس كريم كوب","section":"غربي","price":45,"icon":"icecream","note":"3 كور"},{"id":"p13-6","name":"كيك شوكولاتة (قطعة)","section":"غربي","price":60,"icon":"cake","note":""},{"id":"p13-7","name":"وافل","section":"غربي","price":85,"icon":"waffle","note":"بالصوص"},{"id":"p13-8","name":"ميلك شيك فراولة","section":"مشروبات","price":70,"icon":"milkshake","note":""},{"id":"p13-9","name":"عصير برتقال فريش","section":"مشروبات","price":55,"icon":"freshjuice","note":""}]}],"zones":[{"id":"z1","name":"النطاق 1 · وسط شربين","desc":"شارع الجيش، 23 يوليو، النيل، المركز","fee":15,"eta":"15–25 دقيقة"},{"id":"z2","name":"النطاق 2 · أطراف المدينة","desc":"السد العالي، السلك، الثانوية بنات، فلسطين","fee":20,"eta":"25–35 دقيقة"},{"id":"z3","name":"النطاق 3 · القرى الملاصقة","desc":"العيادية، كفر الدبوسي، دنجواي، كفر الحطبة، الحصص","fee":30,"eta":"35–45 دقيقة"},{"id":"z4","name":"النطاق 4 · رحلات مجمّعة","desc":"محلة أنجاق، بساط كريم الدين، رأس الخليج","fee":40,"eta":"45–60 دقيقة"}],"villages":["العيادية","كفر الدبوسي","دنجواي","كفر الحطبة","الحصص","محلة أنجاق","بساط كريم الدين","رأس الخليج"]};
+/* ================= /DATA ================= */
+/* ================= طلبات شربين — app ================= */
+(function () {
+  "use strict";
+
+  var CATS = {
+    market:     { label: "هايبر وسوبر ماركت", short: "هايبر", icon: "ic-bread", tile: "market" },
+    restaurant: { label: "مطعم",              short: "مطعم",  icon: "ic-broast", tile: "restaurant" },
+    pharmacy:   { label: "صيدلية",             short: "صيدلية", icon: "ic-pill", tile: "pharmacy" },
+    cafe:       { label: "كافيه وحلواني",      short: "كافيه", icon: "ic-cappuccino", tile: "cafe" }
+  };
+  var STATUS = [
+    { id: "pending",    label: "قيد التأكيد", cls: "pending" },
+    { id: "preparing",  label: "جاري التجهيز", cls: "preparing" },
+    { id: "delivering", label: "مع الطيار",   cls: "delivering" },
+    { id: "done",       label: "تم التوصيل",   cls: "done" }
+  ];
+  var EXTRA_STOP = 10;
+  var KEY = "shirbin_v2";
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+  var money = function (n) { return (Math.round(n * 100) / 100) + " ج"; };
+
+  var state = {
+    tab: "home", cat: "all", q: "", f24: false, ffav: false,
+    zone: DATA.zones[0].id, pay: "كاش عند الاستلام", dispatch: "",
+    favs: [], cart: [], orders: [], customPlaces: [], customItems: {},
+    storeId: null, storeQ: "", storeSec: "all"
+  };
+
+  /* ---------- storage ---------- */
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        zone: state.zone, pay: state.pay, dispatch: state.dispatch, favs: state.favs,
+        cart: state.cart, orders: state.orders, customPlaces: state.customPlaces,
+        customItems: state.customItems
+      }));
+    } catch (e) {}
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (!d || typeof d !== "object") return;
+      ["favs", "cart", "orders", "customPlaces"].forEach(function (k) {
+        if (Array.isArray(d[k])) state[k] = d[k];
+      });
+      if (d.customItems && typeof d.customItems === "object") state.customItems = d.customItems;
+      if (d.zone) state.zone = d.zone;
+      if (d.pay) state.pay = d.pay;
+      if (d.dispatch) state.dispatch = d.dispatch;
+    } catch (e) {}
+  }
+
+  /* ---------- data helpers ---------- */
+  function allPlaces() { return state.customPlaces.concat(DATA.places); }
+  function place(id) {
+    var list = allPlaces();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function itemsOf(p) {
+    var extra = state.customItems[p.id] || [];
+    return extra.concat(p.items || []);
+  }
+  function zoneOf(id) {
+    for (var i = 0; i < DATA.zones.length; i++) if (DATA.zones[i].id === id) return DATA.zones[i];
+    return DATA.zones[0];
+  }
+  function cheapest(p) {
+    var list = itemsOf(p), min = null;
+    list.forEach(function (it) { if (it.price != null && (min === null || it.price < min)) min = it.price; });
+    return min;
+  }
+
+  /* ---------- toast ---------- */
+  var toastT;
+  function toast(msg) {
+    var el = $("toast");
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { el.hidden = true; }, 2200);
+  }
+  function copy(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast("تم النسخ"); },
+        function () { legacyCopy(text); });
+    } else legacyCopy(text);
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast("تم النسخ"); } catch (e) { toast("مش قادر أنسخ"); }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- tabs ---------- */
+  function go(tab) {
+    state.tab = tab;
+    var views = document.querySelectorAll(".view");
+    for (var i = 0; i < views.length; i++) views[i].classList.toggle("active", views[i].id === "view-" + tab);
+    var navs = document.querySelectorAll(".nav-btn");
+    for (var j = 0; j < navs.length; j++) {
+      var on = navs[j].getAttribute("data-nav") === tab;
+      navs[j].setAttribute("aria-current", on ? "true" : "false");
+    }
+    window.scrollTo(0, 0);
+    if (tab === "cart") renderCart();
+    if (tab === "orders") renderOrders();
+  }
+
+  function badges() {
+    var n = 0;
+    state.cart.forEach(function (it) { n += it.qty; });
+    $("headerCartCount").textContent = n;
+    $("headerCartCount").style.display = n ? "" : "none";
+    var nb = $("navBadge");
+    nb.textContent = n;
+    nb.classList.toggle("hide", n === 0);
+    $("zoneLabel").textContent = zoneOf(state.zone).name.split("·")[1] ? zoneOf(state.zone).name.split("·")[1].trim() : zoneOf(state.zone).name;
+  }
+
+  /* ---------- directory ---------- */
+  function renderPlaces() {
+    var q = state.q.trim().toLowerCase();
+    var list = allPlaces().filter(function (p) {
+      if (state.cat !== "all" && p.cat !== state.cat) return false;
+      if (state.f24 && !p.open24) return false;
+      if (state.ffav && state.favs.indexOf(p.id) < 0) return false;
+      if (q) {
+        var hay = (p.name + " " + p.addr + " " + CATS[p.cat].label + " " + itemsOf(p).map(function (i) { return i.name; }).join(" ")).toLowerCase();
+        return hay.indexOf(q) >= 0;
+      }
+      return true;
+    });
+    $("placesCount").textContent = list.length + " مكان";
+    var box = $("placesList");
+    if (!list.length) {
+      box.innerHTML = '<div class="empty"><div class="e-ico"><svg><use href="#i-search"/></svg></div>' +
+        '<h3>مفيش نتيجة مطابقة</h3><p>جرّب كلمة تانية أو ابعت طلب حر لأي مكان</p></div>';
+      return;
+    }
+    box.innerHTML = list.map(function (p) {
+      var c = CATS[p.cat], min = cheapest(p), n = itemsOf(p).length;
+      var tile = p.icon || (itemsOf(p)[0] || {}).icon || c.icon;
+      var isFav = state.favs.indexOf(p.id) >= 0;
+      var b = ['<span class="badge ' + c.tile + '"><svg><use href="#' + c.icon + '"/></svg>' + c.label + '</span>'];
+      if (p.demo) b.push('<span class="badge demo">تجريبي</span>');
+      if (p.open24) b.push('<span class="badge open">24 ساعة</span>');
+      if (p.rating) b.push('<span class="badge star"><svg><use href="#i-star"/></svg>' + p.rating + '</span>');
+      return '<article class="place" data-open="' + p.id + '" role="button" tabindex="0" aria-label="افتح ' + esc(p.name) + '">' +
+        '<div class="place-top">' +
+          '<span class="thumb ' + c.tile + '"><svg><use href="#ic-' + tile + '"/></svg></span>' +
+          '<div class="grow">' +
+            '<div class="row" style="gap:4px;flex-wrap:wrap">' + b.join("") + '</div>' +
+            '<div class="place-name" style="margin-top:4px">' + esc(p.name) + '</div>' +
+            '<div class="place-meta"><svg><use href="#i-pin"/></svg><span class="trunc">' + esc(p.addr) + '</span></div>' +
+            '<div class="place-meta"><svg><use href="#i-clock"/></svg><span>' + esc(p.hours) + '</span></div>' +
+          '</div>' +
+          '<button class="fav" data-fav="' + p.id + '" aria-pressed="' + isFav + '" aria-label="المفضلة"><svg><use href="#i-heart"/></svg></button>' +
+        '</div>' +
+        '<div class="place-foot">' +
+          '<span class="from">' + (min != null ? 'من <b>' + money(min) + '</b>' : 'حسب الطلب') + ' · ' + n + ' صنف</span>' +
+          '<svg class="go" aria-hidden="true"><use href="#i-left"/></svg>' +
+        '</div></article>';
+    }).join("");
+  }
+
+  /* ---------- storefront ---------- */
+  function openStore(id) {
+    var p = place(id);
+    if (!p) return;
+    state.storeId = id; state.storeQ = ""; state.storeSec = "all";
+    $("storeSearch").value = "";
+    $("addItemForm").classList.add("hide");
+    renderStore();
+    go("store");
+  }
+
+  function renderStore() {
+    var p = place(state.storeId);
+    if (!p) { go("home"); return; }
+    var c = CATS[p.cat], hero = $("storeHero");
+    hero.className = "store-hero " + c.tile;
+    $("storeName").textContent = p.name;
+    $("storeAddr").textContent = p.addr;
+    $("storeHours").textContent = p.hours;
+    var badges = ['<span class="badge">' + c.label + '</span>'];
+    if (p.open24) badges.push('<span class="badge">24 ساعة</span>');
+    if (p.rating) badges.push('<span class="badge"><svg><use href="#i-star"/></svg>' + p.rating + '</span>');
+    if (p.demo) badges.push('<span class="badge">نسخة تجريبية</span>');
+    $("storeBadges").innerHTML = badges.join("");
+    var links = [];
+    if (p.phone) links.push('<a class="btn" href="tel:' + esc(p.phone.replace(/\s/g, "")) + '" style="background:rgba(255,255,255,.18);color:#fff"><svg><use href="#i-phone"/></svg><span>اتصال</span></a>');
+    links.push('<button class="btn" id="storeFavBtn" type="button" style="background:rgba(255,255,255,.18);color:#fff" aria-pressed="' + (state.favs.indexOf(p.id) >= 0) + '"><svg><use href="#i-heart"/></svg><span>' + (state.favs.indexOf(p.id) >= 0 ? "في المفضلة" : "المفضلة") + '</span></button>');
+    $("storeLinks").innerHTML = links.join("");
+    var fb = $("storeFavBtn");
+    if (fb) fb.onclick = function () { toggleFav(p.id); renderStore(); };
+
+    var list = itemsOf(p);
+    var secs = ["all"];
+    list.forEach(function (it) { if (secs.indexOf(it.section) < 0) secs.push(it.section); });
+    $("storeChips").innerHTML = secs.map(function (s) {
+      return '<button class="chip" data-sec="' + esc(s) + '" aria-pressed="' + (state.storeSec === s) + '">' + (s === "all" ? "كل الأقسام" : esc(s)) + '</button>';
+    }).join("");
+
+    var q = state.storeQ.trim().toLowerCase();
+    var shown = list.filter(function (it) {
+      if (state.storeSec !== "all" && it.section !== state.storeSec) return false;
+      if (q) return (it.name + " " + it.section + " " + (it.note || "")).toLowerCase().indexOf(q) >= 0;
+      return true;
+    });
+    var box = $("storeItems");
+    if (!shown.length) {
+      box.innerHTML = '<div class="empty"><div class="e-ico"><svg><use href="#i-plus"/></svg></div><h3>مفيش أصناف هنا</h3><p>صاحب المكان يقدر يضيف أصنافه من زر «إضافة صنف»</p></div>';
+      return;
+    }
+    box.innerHTML = shown.map(function (it) {
+      return '<div class="item">' +
+        '<span class="thumb ' + c.tile + '"><svg><use href="#ic-' + esc(it.icon || "bread") + '"/></svg></span>' +
+        '<div class="item-body"><div class="item-name">' + esc(it.name) + '</div>' +
+          (it.note ? '<div class="item-note">' + esc(it.note) + '</div>' : '') +
+          '<div class="item-price">' + (it.price != null ? money(it.price) : '<span>حسب سعر المحل</span>') + '</div>' +
+        '</div>' +
+        '<button class="add-btn" data-add="' + esc(it.id) + '" aria-label="أضف ' + esc(it.name) + '"><svg><use href="#i-plus"/></svg></button>' +
+      '</div>';
+    }).join("");
+  }
+
+  function toggleFav(id) {
+    var i = state.favs.indexOf(id);
+    if (i >= 0) { state.favs.splice(i, 1); toast("تمت الإزالة من المفضلة"); }
+    else { state.favs.push(id); toast("تمت الإضافة للمفضلة"); }
+    save();
+  }
+
+  /* ---------- cart ---------- */
+  function addToCart(p, it, qty) {
+    qty = qty || 1;
+    var key = p.id + ":" + it.id;
+    var found = null;
+    state.cart.forEach(function (c) { if (c.key === key) found = c; });
+    if (found) found.qty += qty;
+    else state.cart.push({
+      key: key, placeId: p.id, placeName: p.name, cat: p.cat,
+      name: it.name, price: it.price, icon: it.icon || "bread", qty: qty
+    });
+    save(); badges();
+  }
+  function addCustomToCart(name, text, qty) {
+    var key = "custom:" + Date.now();
+    state.cart.push({ key: key, placeId: "custom", placeName: name, cat: "market", name: text, price: null, icon: "package", qty: qty });
+    save(); badges();
+  }
+  function groups() {
+    var g = [], map = {};
+    state.cart.forEach(function (it) {
+      if (!map[it.placeId]) { map[it.placeId] = { id: it.placeId, name: it.placeName, items: [] }; g.push(map[it.placeId]); }
+      map[it.placeId].items.push(it);
+    });
+    return g;
+  }
+  function fees() {
+    var g = groups(), stops = g.length, z = zoneOf(state.zone);
+    var base = stops > 0 ? z.fee : 0;
+    var extra = stops > 1 ? (stops - 1) * EXTRA_STOP : 0;
+    var goods = 0;
+    state.cart.forEach(function (it) { if (it.price != null) goods += it.price * it.qty; });
+    return { stops: stops, base: base, extra: extra, total: base + extra, goods: goods, zone: z };
+  }
+
+  function renderCart() {
+    var has = state.cart.length > 0;
+    $("cartEmpty").classList.toggle("hide", has);
+    $("cartBody").classList.toggle("hide", !has);
+    $("clearCart").classList.toggle("hide", !has);
+    if (!has) { badges(); return; }
+
+    $("cartGroups").innerHTML = groups().map(function (g) {
+      var c = CATS[g.items[0].cat] || CATS.market;
+      var sub = 0;
+      g.items.forEach(function (it) { if (it.price != null) sub += it.price * it.qty; });
+      return '<div class="cart-group">' +
+        '<div class="between" style="padding-bottom:7px;border-bottom:1px solid #F2F5F4">' +
+          '<h3><svg><use href="#i-store"/></svg><span>' + esc(g.name) + '</span></h3>' +
+          '<span class="tiny muted">' + (sub ? money(sub) : "") + '</span>' +
+        '</div>' +
+        g.items.map(function (it) {
+          return '<div class="line">' +
+            '<span class="thumb sm ' + c.tile + '"><svg><use href="#ic-' + esc(it.icon) + '"/></svg></span>' +
+            '<div class="grow"><div class="line-t">' + esc(it.name) + '</div>' +
+              '<div class="line-p">' + (it.price != null ? money(it.price) + ' × ' + it.qty : 'سعر عند التأكيد') + '</div></div>' +
+            '<div class="stepper"><button data-dec="' + it.key + '" aria-label="تقليل"><svg><use href="#i-minus"/></svg></button>' +
+              '<span>' + it.qty + '</span>' +
+              '<button data-inc="' + it.key + '" aria-label="زيادة"><svg><use href="#i-plus"/></svg></button></div>' +
+            '<button class="del" data-del="' + it.key + '" aria-label="حذف"><svg><use href="#i-trash"/></svg></button>' +
+          '</div>';
+        }).join("") +
+      '</div>';
+    }).join("");
+
+    var f = fees();
+    $("sumGoods").textContent = f.goods ? money(f.goods) : "—";
+    $("sumStops").textContent = f.stops;
+    $("sumBase").textContent = money(f.base);
+    $("sumExtra").textContent = f.extra ? "+" + money(f.extra) : "0 ج";
+    $("sumDelivery").textContent = money(f.total);
+    $("sumTotal").textContent = money(f.goods + f.total);
+    $("zoneDesc").textContent = f.zone.desc + " · " + f.zone.eta;
+    $("zoneSelect").value = state.zone;
+    badges();
+  }
+
+  function buildMessage(code) {
+    var f = fees(), name = $("cName").value.trim() || "غير محدد",
+        phone = $("cPhone").value.trim() || "غير محدد",
+        addr = $("cAddr").value.trim() || "غير محدد",
+        notes = $("cNotes").value.trim();
+    var L = ["طلب جديد · طلبات شربين", "رقم الطلب: " + code, "——————————————"];
+    groups().forEach(function (g) {
+      L.push("المكان: " + g.name);
+      g.items.forEach(function (it) {
+        L.push("•  " + it.name + " × " + it.qty + (it.price != null ? " = " + money(it.price * it.qty) : ""));
+      });
+      L.push("");
+    });
+    L.push("——————————————");
+    L.push("الاسم: " + name);
+    L.push("الموبايل: " + phone);
+    L.push("العنوان: " + addr);
+    L.push("النطاق: " + f.zone.name + " (" + f.zone.eta + ")");
+    L.push("الدفع: " + state.pay);
+    if (f.goods) L.push("المشتريات: " + money(f.goods));
+    L.push("التوصيل: " + money(f.total) + " (أساسي " + f.base + (f.extra ? " + إضافي " + f.extra : "") + ")");
+    if (f.goods) L.push("الإجمالي المتوقع: " + money(f.goods + f.total));
+    if (notes) L.push("ملاحظات: " + notes);
+    return L.join("\n");
+  }
+
+  function nowLabel() {
+    var d = new Date(), h = d.getHours(), m = d.getMinutes();
+    var am = h < 12;
+    var h12 = h % 12; if (h12 === 0) h12 = 12;
+    return h12 + ":" + (m < 10 ? "0" + m : m) + (am ? " ص" : " م");
+  }
+
+  /* ---------- orders ---------- */
+  function renderOrders() {
+    $("ordersCount").textContent = state.orders.length;
+    var box = $("ordersList");
+    if (!state.orders.length) {
+      box.innerHTML = '<div class="empty"><div class="e-ico"><svg><use href="#i-clipboard"/></svg></div>' +
+        '<h3>مفيش طلبات لسه</h3><p>لما تأكد طلب من السلة هيظهر هنا مع حالة الطلب</p></div>';
+      return;
+    }
+    box.innerHTML = state.orders.map(function (o) {
+      var st = STATUS.filter(function (s) { return s.id === o.status; })[0] || STATUS[0];
+      var next = STATUS[(STATUS.indexOf(st) + 1) % STATUS.length];
+      return '<div class="order">' +
+        '<div class="between">' +
+          '<div class="row" style="gap:6px"><span class="order-code">' + esc(o.code) + '</span><span class="pill ' + st.cls + '">' + st.label + '</span></div>' +
+          '<button class="btn btn-soft btn-sm" data-copyord="' + o.id + '" aria-label="نسخ الطلب"><svg><use href="#i-copy"/></svg></button>' +
+        '</div>' +
+        '<p class="tiny muted" style="margin-top:3px">' + esc(o.time) + ' · ' + esc(o.zoneName) + ' · ' + money(o.total) + ' توصيل</p>' +
+        '<p class="small" style="margin-top:6px">' + esc(o.summary) + '</p>' +
+        '<div class="between" style="margin-top:8px;padding-top:8px;border-top:1px solid #F2F5F4">' +
+          '<span class="tiny muted">' + esc(o.pay) + '</span>' +
+          '<button class="btn btn-ghost btn-sm" data-adv="' + o.id + '">تحديث إلى: ' + next.label + '</button>' +
+        '</div></div>';
+    }).join("");
+  }
+
+  /* ---------- wiring ---------- */
+  function wire() {
+    /* nav */
+    document.querySelectorAll(".nav-btn").forEach(function (b) {
+      b.addEventListener("click", function () { go(b.getAttribute("data-nav")); });
+    });
+    $("headerCart").addEventListener("click", function () { go("cart"); });
+    $("browseBtn").addEventListener("click", function () { go("home"); });
+    $("addStop").addEventListener("click", function () { go("home"); });
+    $("goCustom").addEventListener("click", function () { go("custom"); });
+
+    /* search + filters */
+    var si = $("searchInput");
+    si.addEventListener("input", function () {
+      state.q = si.value;
+      $("clearSearch").classList.toggle("hide", !state.q);
+      renderPlaces();
+    });
+    $("clearSearch").addEventListener("click", function () {
+      state.q = ""; si.value = ""; $("clearSearch").classList.add("hide"); renderPlaces();
+    });
+    $("catChips").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-cat]");
+      if (!b) return;
+      state.cat = b.getAttribute("data-cat");
+      document.querySelectorAll("#catChips .chip").forEach(function (c) {
+        c.setAttribute("aria-pressed", c === b ? "true" : "false");
+      });
+      renderPlaces();
+    });
+    $("f24").addEventListener("click", function () {
+      state.f24 = !state.f24;
+      this.setAttribute("aria-pressed", state.f24);
+      this.classList.toggle("on", state.f24);
+      renderPlaces();
+    });
+    $("ffav").addEventListener("click", function () {
+      state.ffav = !state.ffav;
+      this.setAttribute("aria-pressed", state.ffav);
+      this.classList.toggle("on", state.ffav);
+      renderPlaces();
+    });
+
+    /* places list (delegated) */
+    $("placesList").addEventListener("click", function (e) {
+      var fav = e.target.closest("[data-fav]");
+      if (fav) { toggleFav(fav.getAttribute("data-fav")); renderPlaces(); return; }
+      var open = e.target.closest("[data-open]");
+      if (open) { openStore(open.getAttribute("data-open")); return; }
+    });
+
+    $("placesList").addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var card = e.target.closest(".place[data-open]");
+      if (!card) return;
+      e.preventDefault();
+      openStore(card.getAttribute("data-open"));
+    });
+
+    /* storefront */
+    $("storeBack").addEventListener("click", function () { go("home"); });
+    $("storeQuick").addEventListener("click", function () { openItemModal(state.storeId); });
+    $("storeSearch").addEventListener("input", function () { state.storeQ = this.value; renderStore(); });
+    $("storeChips").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-sec]");
+      if (!b) return;
+      state.storeSec = b.getAttribute("data-sec");
+      renderStore();
+    });
+    $("storeItems").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-add]");
+      if (!b) return;
+      var p = place(state.storeId);
+      var id = b.getAttribute("data-add");
+      var it = itemsOf(p).filter(function (x) { return x.id === id; })[0];
+      if (!it) return;
+      addToCart(p, it, 1);
+      toast("تمت إضافة «" + it.name + "»");
+    });
+    $("toggleAddItem").addEventListener("click", function () {
+      $("addItemForm").classList.toggle("hide");
+      if (!$("addItemForm").classList.contains("hide")) $("npName").focus();
+    });
+    $("cancelAddItem").addEventListener("click", function () {
+      $("addItemForm").reset();
+      $("addItemForm").classList.add("hide");
+    });
+    $("addItemForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var p = place(state.storeId); if (!p) return;
+      var name = $("npName").value.trim(), sec = $("npSection").value.trim();
+      var price = $("npPrice").value.trim(), note = $("npNote").value.trim();
+      if (!name || !sec) return;
+      var arr = state.customItems[p.id] || (state.customItems[p.id] = []);
+      arr.unshift({ id: "cp" + Date.now(), name: name, section: sec, note: note, price: price === "" ? null : Number(price), icon: "cake", owner: true });
+      save();
+      $("addItemForm").reset();
+      $("addItemForm").classList.add("hide");
+      state.storeSec = "all";
+      renderStore();
+      toast("تمت إضافة الصنف لقائمة المكان");
+    });
+
+    /* item modal */
+    $("imClose").addEventListener("click", function () { $("itemModal").hidden = true; });
+    $("itemModal").addEventListener("click", function (e) { if (e.target === this) this.hidden = true; });
+    $("imMinus").addEventListener("click", function () { $("imQty").value = Math.max(1, (parseInt($("imQty").value, 10) || 1) - 1); });
+    $("imPlus").addEventListener("click", function () { $("imQty").value = (parseInt($("imQty").value, 10) || 1) + 1; });
+    $("imForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var p = place(state.storeId); if (!p) return;
+      var text = $("imText").value.trim();
+      var qty = Math.max(1, parseInt($("imQty").value, 10) || 1);
+      if (!text) return;
+      state.cart.push({
+        key: p.id + ":free" + Date.now(), placeId: p.id, placeName: p.name, cat: p.cat,
+        name: text, price: null, icon: "note", qty: qty
+      });
+      save(); badges();
+      $("itemModal").hidden = true;
+      toast("تمت الإضافة من " + p.name);
+    });
+
+    /* settings */
+    function openSettings() {
+      $("dispatchPhone").value = state.dispatch;
+      $("setZone").value = state.zone;
+      $("settingsModal").hidden = false;
+    }
+    $("settingsBtn").addEventListener("click", openSettings);
+    $("zoneBtn").addEventListener("click", openSettings);
+    $("setClose").addEventListener("click", function () { $("settingsModal").hidden = true; });
+    $("settingsModal").addEventListener("click", function (e) { if (e.target === this) this.hidden = true; });
+    $("setSave").addEventListener("click", function () {
+      state.dispatch = $("dispatchPhone").value.replace(/\D/g, "");
+      state.zone = $("setZone").value;
+      save(); badges(); renderCart();
+      $("settingsModal").hidden = true;
+      toast("تم حفظ الإعدادات");
+    });
+
+    /* cart */
+    $("zoneSelect").addEventListener("change", function () { state.zone = this.value; save(); renderCart(); });
+    $("payRow").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-pay]"); if (!b) return;
+      state.pay = b.getAttribute("data-pay");
+      save();
+      document.querySelectorAll("#payRow button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    });
+    $("cartGroups").addEventListener("click", function (e) {
+      var dec = e.target.closest("[data-dec]"), inc = e.target.closest("[data-inc]"), del = e.target.closest("[data-del]");
+      if (dec) {
+        var k = dec.getAttribute("data-dec");
+        state.cart.forEach(function (it) { if (it.key === k) it.qty = Math.max(0, it.qty - 1); });
+        state.cart = state.cart.filter(function (it) { return it.qty > 0; });
+      } else if (inc) {
+        var k2 = inc.getAttribute("data-inc");
+        state.cart.forEach(function (it) { if (it.key === k2) it.qty += 1; });
+      } else if (del) {
+        var k3 = del.getAttribute("data-del");
+        state.cart = state.cart.filter(function (it) { return it.key !== k3; });
+        toast("تم حذف البند");
+      } else return;
+      save(); renderCart();
+    });
+    $("clearCart").addEventListener("click", function () {
+      state.cart = []; save(); renderCart(); toast("تم إفراغ السلة");
+    });
+    $("copyOrder").addEventListener("click", function () { copy(buildMessage("معاينة")); });
+    $("submitOrder").addEventListener("click", function () {
+      if (!state.cart.length) return;
+      var code = "#SH-" + Math.floor(1000 + Math.random() * 9000);
+      var msg = buildMessage(code);
+      var f = fees();
+      state.orders.unshift({
+        id: "o" + Date.now(), code: code, time: nowLabel(), zoneName: f.zone.name,
+        total: f.total, pay: state.pay, status: "pending",
+        summary: f.stops + " محطة: " + groups().map(function (g) { return g.name; }).join(" + "),
+        full: msg
+      });
+      state.cart = [];
+      save(); renderCart();
+      $("doneCode").textContent = "رقم الطلب: " + code;
+      $("doneText").textContent = msg;
+      var ph = state.dispatch || "";
+      $("waLink").href = "https://wa.me/" + ph + "?text=" + encodeURIComponent(msg);
+      $("doneModal").hidden = false;
+      window.lastMsg = msg;
+    });
+    $("doneClose").addEventListener("click", function () { $("doneModal").hidden = true; });
+    $("doneModal").addEventListener("click", function (e) { if (e.target === this) this.hidden = true; });
+    $("doneCopy").addEventListener("click", function () { copy(window.lastMsg || ""); });
+    $("doneOrders").addEventListener("click", function () { $("doneModal").hidden = true; go("orders"); });
+
+    /* orders */
+    $("ordersList").addEventListener("click", function (e) {
+      var adv = e.target.closest("[data-adv]");
+      if (adv) {
+        var id = adv.getAttribute("data-adv");
+        state.orders.forEach(function (o) {
+          if (o.id !== id) return;
+          var i = 0;
+          STATUS.forEach(function (s, ix) { if (s.id === o.status) i = ix; });
+          o.status = STATUS[(i + 1) % STATUS.length].id;
+        });
+        save(); renderOrders(); toast("تم تحديث حالة الطلب");
+        return;
+      }
+      var cp = e.target.closest("[data-copyord]");
+      if (cp) {
+        var oid = cp.getAttribute("data-copyord");
+        state.orders.forEach(function (o) { if (o.id === oid) copy(o.full); });
+      }
+    });
+
+    /* custom order */
+    $("presets").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-preset]"); if (!b) return;
+      $("cuStore").value = b.getAttribute("data-preset");
+      $("cuText").focus();
+    });
+    $("customForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = $("cuStore").value.trim(), text = $("cuText").value.trim();
+      var qty = Math.max(1, parseInt($("cuQty").value, 10) || 1);
+      if (!name || !text) return;
+      addCustomToCart(name, text, qty);
+      this.reset(); $("cuQty").value = "1";
+      toast("تمت الإضافة للسلة");
+      go("cart");
+    });
+
+    /* merchant */
+    $("merchantForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = $("mName").value.trim(), addr = $("mAddr").value.trim();
+      if (!name || !addr) return;
+      var hours = $("mHours").value.trim() || "مواعيد عند التأكيد";
+      state.customPlaces.unshift({
+        id: "vc" + Date.now(), name: name, cat: $("mCat").value, addr: addr,
+        phone: $("mPhone").value.trim(), hours: hours, open24: /24/.test(hours),
+        rating: null, items: [], custom: true
+      });
+      save(); this.reset();
+      toast("تمت إضافة «" + name + "» للدليل");
+      renderPlaces(); go("home");
+    });
+
+    /* global escape closes modals */
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      ["itemModal", "settingsModal", "doneModal"].forEach(function (id) { $(id).hidden = true; });
+    });
+  }
+
+  function openItemModal(id) {
+    var p = place(id);
+    if (!p) return;
+    state.storeId = id;
+    var c = CATS[p.cat];
+    $("imCat").textContent = c.label;
+    $("imCat").className = "badge " + c.tile;
+    $("imName").textContent = p.name;
+    $("imAddr").textContent = p.addr;
+    $("imText").value = "";
+    $("imQty").value = "1";
+    $("imQuick").innerHTML = itemsOf(p).slice(0, 4).map(function (it) {
+      return '<button class="chip mini" type="button" data-pick="' + esc(it.name) + '">' + esc(it.name) + '</button>';
+    }).join("");
+    $("itemModal").hidden = false;
+  }
+
+  /* ---------- splash, install, sw ---------- */
+  function killSplash() {
+    var s = $("splash");
+    if (!s || s.hidden) return;
+    s.classList.add("out");
+    setTimeout(function () { s.hidden = true; }, 450);
+  }
+  function boot() {
+    load();
+    renderPlaces();
+    $("statPlaces").textContent = DATA.places.length;
+    var zOpts = DATA.zones.map(function (z) {
+      return '<option value="' + z.id + '">' + esc(z.name) + " (" + z.fee + " ج — " + esc(z.eta) + ")</option>";
+    }).join("");
+    $("zoneSelect").innerHTML = zOpts;
+    $("setZone").innerHTML = zOpts;
+    $("zoneSelect").value = state.zone;
+    document.querySelectorAll("#payRow button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-pay") === state.pay ? "true" : "false");
+    });
+    wire();
+    badges();
+    go("home");
+
+    /* reveal the app only once the Arabic webfont is ready (no swap reflow) */
+    var revealed = false;
+    function reveal() {
+      if (revealed) return;
+      revealed = true;
+      document.documentElement.classList.add("fonts-ready");
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(reveal);
+      setTimeout(reveal, 1200);
+    } else reveal();
+
+    if (/[?&]splash=plain/.test(location.search)) {
+      $("splashStreet").classList.add("hide");
+      $("splashPlain").classList.remove("hide");
+    }
+
+    setTimeout(killSplash, 1500);
+    $("splash").addEventListener("click", killSplash);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" || e.key === "Enter") killSplash(); });
+
+    /* install */
+    var deferred = null;
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault(); deferred = e;
+    });
+    $("installBtn").addEventListener("click", function () {
+      if (!deferred) { toast("من قائمة المتصفح: إضافة إلى الشاشة الرئيسية"); return; }
+      deferred.prompt();
+      deferred.userChoice.then(function () { deferred = null; });
+    });
+    window.addEventListener("appinstalled", function () { $("installBtn").classList.add("hide"); });
+    if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) {
+      $("installBtn").classList.add("hide");
+    }
+
+    if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      });
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
